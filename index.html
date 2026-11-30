@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>NKCL Digital Research Library</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NKCL Library">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#1F2257;--brand:#2B3990;--blue:#315E85;--steel:#537EA3;--sub:#4A5A6E;--muted:#7A8899;--line:#E3E8EF;--soft:#F5F7FA;--bg:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans KR",Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;border:0;background:none;padding:0}
+.brand img{height:34px}
+.brand span{font-size:14px;color:var(--sub);border-left:1px solid var(--line);padding-left:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:#fff;color:var(--muted);padding:6px 14px;font-size:14px}
+.lang button.on{background:var(--brand);color:#fff}
+.hero{padding:44px 0 28px}
+.eyebrow{font-size:14px;color:var(--steel);letter-spacing:.04em}
+h1{font-size:32px;line-height:1.3;margin:6px 0 10px;font-weight:700;color:var(--ink)}
+.lead{color:var(--sub);font-size:17px;max-width:680px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:28px 0 8px}
+.stat{background:var(--soft);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:30px;line-height:1.1;color:var(--brand)}
+.stat small{display:block;font-size:13px;color:var(--sub);margin-top:6px;line-height:1.35}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0 48px}
+.cat{text-align:left;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:0 0 12px 12px;padding:22px;color:var(--ink);transition:border-color .15s}
+.cat:hover{border-color:var(--steel)}
+.cat .p{font-size:13px;color:var(--steel)}
+.cat h2{margin:4px 0 2px;font-size:24px}
+.cat .d{color:var(--sub);font-size:15px}
+.cat .n{margin-top:14px;font-size:15px;color:var(--blue);font-weight:600}
+.cat.r{border-top-color:var(--steel)}
+.sec{padding-top:28px;padding-bottom:48px}
+.back{border:0;background:none;color:var(--blue);padding:0;font-size:15px;margin-bottom:14px}
+.ltop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ltop h2{margin:0;font-size:26px}
+.ltop p{margin:2px 0 0;color:var(--sub);font-size:15px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:6px 16px;font-size:14px}
+.tabs button.on{border-color:var(--brand);color:var(--brand);font-weight:600}
+.search{width:300px;max-width:100%;height:44px;border:1px solid #C9D3DF;border-radius:10px;padding:0 14px;font:inherit;font-size:15px;color:var(--ink)}
+.search:focus{outline:2px solid var(--steel);outline-offset:1px}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;color:var(--sub);font-weight:500;text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink)}
+td{padding:14px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.no{color:var(--muted);width:44px}
+.sn{color:var(--blue);font-weight:600;white-space:nowrap;width:96px}
+.tt{font-weight:600;font-size:16px}
+.ts{color:var(--muted);font-size:14px}
+.ty{font-size:14px;color:var(--sub);white-space:nowrap}
+.acts{white-space:nowrap;text-align:right}
+.btn{display:inline-block;border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:8px;padding:7px 14px;font-size:14px;font-weight:600;text-decoration:none;line-height:1.2}
+.btn.fill{background:var(--blue);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--sub);font-weight:500}
+.btn+.btn{margin-left:6px}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--soft)}
+.cards{display:none}
+.pager{display:flex;justify-content:center;gap:6px;margin-top:20px}
+.pager button{min-width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:8px;color:var(--sub)}
+.pager button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.pager button:disabled{opacity:.35;cursor:default}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+.dbox{border:1px solid var(--line);border-radius:12px;padding:24px;max-width:820px}
+.dbox h2{margin:6px 0 2px;font-size:26px}
+.dl{display:grid;grid-template-columns:160px 1fr;gap:10px 16px;margin:22px 0;font-size:15px}
+.dl dt{color:var(--muted)}
+.dl dd{margin:0}
+.dacts{display:flex;flex-wrap:wrap;gap:8px}
+.dacts .btn{margin:0;padding:10px 16px;font-size:15px}
+.viewer{display:flex;flex-direction:column;height:calc(100vh - 64px);height:calc(100dvh - 64px);background:var(--soft)}
+.vbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px}
+.vbar .vt{flex:1;min-width:160px;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbar .grp{display:flex;align-items:center;gap:4px}
+.ib{border:1px solid var(--line);background:#fff;border-radius:8px;height:36px;min-width:36px;padding:0 10px;color:var(--ink);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.ib.on{border-color:var(--brand);color:var(--brand);font-weight:700}
+.pg{font-size:14px;color:var(--sub);white-space:nowrap}
+.pg input{width:48px;height:36px;border:1px solid var(--line);border-radius:8px;text-align:center;font:inherit;color:var(--ink)}
+.stage{flex:1;overflow:auto;padding:16px;text-align:center}
+.stage canvas{background:#fff;box-shadow:0 1px 4px rgba(16,30,48,.12);max-width:none}
+.loading{color:var(--muted);padding:40px}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px;color:var(--muted)}
+footer b{color:var(--sub);font-weight:600}
+@media (max-width:760px){
+ h1{font-size:26px}.lead{font-size:16px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat b{font-size:24px}
+ .stats .stat:nth-child(n+4){display:none}
+ .cats{grid-template-columns:1fr}
+ table{display:none}.cards{display:grid;gap:10px}
+ .card{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+ .card .m{font-size:13px;color:var(--muted)}
+ .card .b{display:flex;gap:8px;margin-top:12px}
+ .card .b .btn{flex:1;text-align:center;margin:0;padding:11px 0;font-size:15px}
+ .brand span{display:none}
+ .dl{grid-template-columns:1fr;gap:2px}.dl dd{margin-bottom:10px}
+ .vbar .vt{flex-basis:100%}
+ .hide-m{display:none}
+ .search{width:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap hbar">
+ <button class="brand" onclick="go('#/')" aria-label="Home"><img src="assets/logo.png" alt="NKCL Bio Group"><span data-t="lib"></span></button>
+ <div class="lang"><button data-l="en">EN</button><button data-l="ko">KR</button></div>
+</div></header>
+<main id="app"></main>
+<footer id="foot"><div class="wrap"><b>Confidential Research Documents · Authorized Access Only</b><br><span data-t="disc"></span><br>© NKCL BIO GROUP. All rights reserved.</div></footer>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const D = window.NKCL_DATA;
+const T = {
+ en:{lib:"Digital Research Library",eyebrow:"NKCL BIO GROUP · Digital Research Library",h1:"Scientific evidence. Research integrity.",
+  lead:"Explore the scientific studies and supporting research documents behind NKCL's NK cell technologies.",
+  s1:"Research items",s2:"Research documents",s3:"Cosmetic ingredient safety studies",s4:"Preclinical cancer models",s5:"Languages",
+  snote:"34 documents = 17 research items × Korean and English versions.",
+  c1:"Cosmetic ingredient research",c1k:"NK cell conditioned media",c2:"Preclinical research",c2k:"NK cell therapy",
+  items:"research items",docs:"documents",view:"View research →",all:"All",search:"Search title or study no.",
+  no:"No.",study:"Study no.",title:"Study title",type:"Field",pdf:"Report",det:"Details",back:"← Back",backList:"← List",
+  none:"No matching research items.",pages:"pages",cat:"Category",purpose:"Purpose",field:"Field",lang:"Available reports",
+  open:"Open",dl:"Download",newtab:"New window",full:"Full screen",fit:"Fit",load:"Loading document…",
+  err:"The document could not be displayed here. Use New window or Download.",
+  disc:"Preclinical and safety study documents are provided for reference. They do not indicate clinical efficacy or regulatory approval."},
+ ko:{lib:"디지털 연구자료실",eyebrow:"NKCL BIO GROUP · 디지털 연구자료실",h1:"과학적 근거, 연구의 신뢰",
+  lead:"NKCL의 NK세포 기술을 뒷받침하는 과학적 연구 및 근거자료를 확인하세요.",
+  s1:"연구자료 항목",s2:"보유 연구문서",s3:"화장품 원료 안전성 시험",s4:"전임상 암종 모델",s5:"지원 언어",
+  snote:"연구문서 34개 = 연구 항목 17개 × 한글·영문 보고서",
+  c1:"화장품 원료 연구",c1k:"NK면역세포배양액",c2:"전임상 연구",c2k:"NK세포치료제",
+  items:"개 연구 항목",docs:"개 문서",view:"연구자료 보기 →",all:"전체",search:"시험명 또는 시험번호 검색",
+  no:"No.",study:"시험번호",title:"시험명",type:"연구 분야",pdf:"보고서",det:"상세",back:"← 뒤로",backList:"← 목록",
+  none:"검색 결과가 없습니다.",pages:"페이지",cat:"카테고리",purpose:"시험 목적",field:"연구 분야",lang:"열람 가능 보고서",
+  open:"열람",dl:"다운로드",newtab:"새 창",full:"전체화면",fit:"맞춤",load:"문서를 불러오는 중…",
+  err:"이 화면에서 문서를 표시할 수 없습니다. 새 창 또는 다운로드를 이용하세요.",
+  disc:"전임상 및 안전성 시험 자료는 참고용으로 제공되며, 임상적 효능이나 규제기관의 승인을 의미하지 않습니다."}
+};
+const CAT = {NKCCM:{name:"NKCCM",k:"c1",kk:"c1k",p:"PART 01"},RKNK:{name:"RKNK™",k:"c2",kk:"c2k",p:"PART 02"}};
+const PER = 6;
+let L = (()=>{try{return localStorage.getItem("nkcl-lang")||"en"}catch(e){return "en"}})();
+let st = {cat:"ALL",q:"",page:1};
+const $ = s=>document.querySelector(s);
+const t = k=>T[L][k];
+const ttl = r=>L==="ko"?r.titleKR:r.titleEN;
+const sub = r=>L==="ko"?r.titleEN:r.titleKR;
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const go = h=>{location.hash=h};
+
+function setLang(l){L=l;try{localStorage.setItem("nkcl-lang",l)}catch(e){}
+ document.documentElement.lang=l==="ko"?"ko":"en";
+ document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+ route();}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+function home(){
+ const n=c=>D.filter(r=>r.category===c).length;
+ const card=(c,cls)=>`<button class="cat ${cls}" onclick="go('#/list/${c}')"><div class="p">${CAT[c].p}</div><h2>${CAT[c].name}</h2>
+  <div class="d">${t(CAT[c].k)} · ${t(CAT[c].kk)}</div><div class="n">${n(c)} ${t("items")} · ${n(c)*2} ${t("docs")}</div>
+  <div class="n" style="margin-top:4px">${t("view")}</div></button>`;
+ return `<div class="wrap"><section class="hero"><div class="eyebrow">${t("eyebrow")}</div><h1>${t("h1")}</h1><p class="lead">${t("lead")}</p>
+ <div class="stats">
+  <div class="stat"><b>${D.length}</b><small>${t("s1")}</small></div>
+  <div class="stat"><b>${D.length*2}</b><small>${t("s2")}</small></div>
+  <div class="stat"><b>${D.filter(r=>r.category==="NKCCM"&&r.studyNumber!=="INCI").length}</b><small>${t("s3")}</small></div>
+  <div class="stat"><b>${D.filter(r=>/^K2/.test(r.studyNumber)).length}</b><small>${t("s4")}</small></div>
+  <div class="stat"><b>2</b><small>${t("s5")}</small></div></div>
+ <p class="note">${t("snote")}</p></section>
+ <div class="cats">${card("NKCCM","")}${card("RKNK","r")}</div></div>`;
+}
+
+function filtered(){const q=st.q.trim().toLowerCase();
+ return D.filter(r=>(st.cat==="ALL"||r.category===st.cat)&&(!q||[r.studyNumber,r.titleKR,r.titleEN].join(" ").toLowerCase().includes(q)));}
+
+function list(){
+ const rows=filtered(), pages=Math.max(1,Math.ceil(rows.length/PER));
+ if(st.page>pages)st.page=pages;
+ const view=rows.slice((st.page-1)*PER,st.page*PER);
+ const head=st.cat==="ALL"?`NKCCM · RKNK™`:CAT[st.cat].name;
+ const pdfBtns=r=>`<a class="btn" href="#/view/${r.id}/kr" onclick="event.stopPropagation()">KR</a><a class="btn fill" href="#/view/${r.id}/en" onclick="event.stopPropagation()">EN</a>`;
+ const tr=view.map(r=>`<tr class="row" onclick="go('#/item/${r.id}')"><td class="no">${String(r.order).padStart(2,"0")}</td><td class="sn">${r.studyNumber}</td>
+  <td><div class="tt">${esc(ttl(r))}</div><div class="ts">${esc(sub(r))}</div></td><td class="ty">${L==="ko"?r.studyTypeKR:r.studyTypeEN}</td>
+  <td class="acts">${pdfBtns(r)}<a class="btn ghost" href="#/item/${r.id}" onclick="event.stopPropagation()">${t("det")}</a></td></tr>`).join("");
+ const cards=view.map(r=>`<div class="card" onclick="go('#/item/${r.id}')"><div class="m">${CAT[r.category].name} · ${String(r.order).padStart(2,"0")} · <b style="color:var(--blue)">${r.studyNumber}</b></div>
+  <div class="tt">${esc(ttl(r))}</div><div class="ts">${esc(sub(r))}</div><div class="b">${pdfBtns(r)}</div></div>`).join("");
+ let pg=`<button ${st.page<=1?"disabled":""} onclick="setPage(${st.page-1})" aria-label="Previous">‹</button>`;
+ for(let i=1;i<=pages;i++)pg+=`<button class="${i===st.page?"on":""}" onclick="setPage(${i})">${i}</button>`;
+ pg+=`<button ${st.page>=pages?"disabled":""} onclick="setPage(${st.page+1})" aria-label="Next">›</button>`;
+ return `<div class="wrap sec"><button class="back" onclick="go('#/')">${t("back")}</button>
+ <div class="ltop"><div><h2>${head}</h2><p>${rows.length} ${t("items")}</p></div>
+ <input class="search" id="q" type="search" placeholder="${t("search")}" value="${esc(st.q)}" aria-label="${t("search")}"></div>
+ <div class="tabs">${["ALL","NKCCM","RKNK"].map(c=>`<button class="${st.cat===c?"on":""}" onclick="go('#/list/${c}')">${c==="ALL"?t("all"):CAT[c].name}</button>`).join("")}</div>
+ <div id="res">${rows.length?`<table><thead><tr><th>${t("no")}</th><th>${t("study")}</th><th>${t("title")}</th><th>${t("type")}</th><th style="text-align:right">${t("pdf")}</th></tr></thead><tbody>${tr}</tbody></table><div class="cards">${cards}</div>
+ ${pages>1?`<div class="pager">${pg}</div>`:""}`:`<div class="empty">${t("none")}</div>`}</div></div>`;
+}
+function setPage(p){st.page=p;render(list());window.scrollTo(0,0)}
+
+function detail(r){
+ if(!r)return list();
+ const row=(lang,code)=>`<div style="margin-top:6px"><b>${lang}</b> · ${r["pages"+code]} ${t("pages")} · ${r["size"+code]} MB</div>`;
+ return `<div class="wrap sec"><button class="back" onclick="history.length>1?history.back():go('#/list/${r.category}')">${t("back")}</button>
+ <div class="dbox"><div class="eyebrow">${CAT[r.category].p} · ${CAT[r.category].name}</div><h2>${esc(ttl(r))}</h2><div class="ts" style="font-size:16px">${esc(sub(r))}</div>
+ <dl class="dl"><dt>${t("study")}</dt><dd style="color:var(--blue);font-weight:600">${r.studyNumber}</dd>
+ <dt>${t("cat")}</dt><dd>${CAT[r.category].name} · ${t(CAT[r.category].k)}</dd>
+ <dt>${t("field")}</dt><dd>${L==="ko"?r.studyTypeKR:r.studyTypeEN}</dd>
+ <dt>${t("purpose")}</dt><dd>${esc(L==="ko"?r.descriptionKR:r.descriptionEN)}</dd>
+ <dt>${t("lang")}</dt><dd>${row("KR","KR")}${row("EN","EN")}</dd></dl>
+ <div class="dacts"><a class="btn" href="#/view/${r.id}/kr">KR ${t("open")}</a><a class="btn fill" href="#/view/${r.id}/en">EN ${t("open")}</a>
+ <a class="btn ghost" href="${r.pdfKR}" download>KR ${t("dl")}</a><a class="btn ghost" href="${r.pdfEN}" download>EN ${t("dl")}</a></div></div></div>`;
+}
+
+let V={doc:null,page:1,scale:0,task:null};
+function viewer(r,lang){
+ const code=lang==="kr"?"KR":"EN", url=r["pdf"+code];
+ return `<div class="viewer" id="vw"><div class="vbar">
+  <button class="ib" onclick="go('#/list/${r.category}')">${t("backList")}</button>
+  <div class="vt">${r.studyNumber} · ${esc(ttl(r))}</div>
+  <div class="grp"><a class="ib ${lang==="kr"?"on":""}" href="#/view/${r.id}/kr">KR</a><a class="ib ${lang==="en"?"on":""}" href="#/view/${r.id}/en">EN</a></div>
+  <div class="grp"><button class="ib" onclick="pgGo(V.page-1)" aria-label="Previous page">‹</button>
+   <span class="pg"><input id="pgi" inputmode="numeric" value="1" aria-label="Page"> / <span id="pgn">–</span></span>
+   <button class="ib" onclick="pgGo(V.page+1)" aria-label="Next page">›</button></div>
+  <div class="grp"><button class="ib" onclick="zoom(-1)" aria-label="Zoom out">−</button><button class="ib" onclick="zoom(0)">${t("fit")}</button><button class="ib" onclick="zoom(1)" aria-label="Zoom in">+</button></div>
+  <div class="grp"><button class="ib hide-m" onclick="fs()">${t("full")}</button><a class="ib" href="${url}" target="_blank" rel="noopener">${t("newtab")}</a><a class="ib" href="${url}" download>${t("dl")}</a></div>
+ </div><div class="stage" id="stg"><div class="loading">${t("load")}</div></div></div>`;
+}
+async function openPdf(url){
+ V={doc:null,page:1,scale:0,task:null};
+ try{ if(!window.pdfjsLib)throw 0;
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  V.doc=await pdfjsLib.getDocument(url).promise; $("#pgn").textContent=V.doc.numPages;
+  $("#pgi").onchange=e=>pgGo(parseInt(e.target.value,10)||1); draw();
+ }catch(e){const s=$("#stg"); if(s)s.innerHTML=`<div class="loading">${t("err")}</div>`}
+}
+async function draw(){
+ if(!V.doc)return; const s=$("#stg"); if(!s)return;
+ const pg=await V.doc.getPage(V.page), base=pg.getViewport({scale:1});
+ if(!V.scale)V.scale=Math.min(2,(s.clientWidth-32)/base.width);
+ const dpr=window.devicePixelRatio||1, vp=pg.getViewport({scale:V.scale*dpr});
+ const c=document.createElement("canvas"); c.width=vp.width; c.height=vp.height;
+ c.style.width=(vp.width/dpr)+"px"; c.style.height=(vp.height/dpr)+"px";
+ if(V.task)V.task.cancel(); V.task=pg.render({canvasContext:c.getContext("2d"),viewport:vp});
+ try{await V.task.promise}catch(e){return}
+ s.innerHTML=""; s.appendChild(c); s.scrollTop=0; $("#pgi").value=V.page;
+}
+function pgGo(n){if(!V.doc)return;V.page=Math.min(Math.max(1,n),V.doc.numPages);draw()}
+function zoom(d){if(!V.doc)return;V.scale=d===0?0:Math.min(4,Math.max(.4,V.scale*(d>0?1.2:1/1.2)));draw()}
+function fs(){const e=$("#vw");if(document.fullscreenElement)document.exitFullscreen();else if(e&&e.requestFullscreen)e.requestFullscreen().then(()=>{V.scale=0;draw()}).catch(()=>{})}
+document.addEventListener("keydown",e=>{if(!V.doc||!$("#vw")||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")pgGo(V.page+1);if(e.key==="ArrowLeft")pgGo(V.page-1)});
+
+function render(html){$("#app").innerHTML=html;
+ const q=$("#q"); if(q)q.oninput=e=>{st.q=e.target.value;st.page=1;const pos=e.target.selectionStart;render(list());const n=$("#q");n.focus();n.setSelectionRange(pos,pos)};}
+function route(){
+ const p=location.hash.replace(/^#\/?/,"").split("/"); const foot=$("#foot");
+ foot.style.display=p[0]==="view"?"none":"";
+ if(p[0]==="list"){const c=["NKCCM","RKNK","ALL"].includes(p[1])?p[1]:"ALL"; if(st.cat!==c){st.cat=c;st.page=1} render(list())}
+ else if(p[0]==="item")render(detail(D.find(r=>r.id===p[1])));
+ else if(p[0]==="view"){const r=D.find(x=>x.id===p[1]); if(!r)return render(home()); const lg=p[2]==="kr"?"kr":"en";
+  render(viewer(r,lg)); openPdf(r[lg==="kr"?"pdfKR":"pdfEN"]);}
+ else render(home());
+ if(p[0]!=="view")window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+let rt; window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(V.doc&&$("#vw")){V.scale=0;draw()}},200)});
+setLang(L);
+</script>
+</body>
+</html>
