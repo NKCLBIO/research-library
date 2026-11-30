@@ -100,10 +100,10 @@ window.NKCL_DATA = [
   "category": "RKNK",
   "order": 6,
   "studyNumber": "IB",
-  "titleKR": "임상시험자 자료집(IB)",
+  "titleKR": "임상설계모델 요약자료집(IB)",
   "titleEN": "Investigator's Brochure",
-  "studyTypeKR": "임상시험자 자료",
-  "studyTypeEN": "Investigator Reference",
+  "studyTypeKR": "임상설계모델",
+  "studyTypeEN": "Clinical design model",
   "descriptionKR": "임상시험 연구자에게 제공하는 제품·전임상 정보 요약 자료입니다. 임상 효능 입증 자료가 아닙니다.",
   "descriptionEN": "Summary of product and preclinical information for clinical investigators. It is not evidence of clinical efficacy.",
   "pdfKR": "pdf/kr/RKNK_06_Investigators_Brochure_KR.pdf",
@@ -365,8 +365,8 @@ window.NKCL_DATA = [
   "category": "POSTER",
   "order": 1,
   "studyNumber": "RK-NKTM",
-  "titleKR": "RK-NKTM 세포치료제 전임상시험 결과 포스터 (4종)",
-  "titleEN": "RK-NKTM Cell Therapy Preclinical Study Posters (4 sheets)",
+  "titleKR": "RK-NKTM 세포치료제 전임상시험 결과",
+  "titleEN": "RK-NKTM Cell Therapy Preclinical Study Results",
   "studyTypeKR": "전임상 연구 · 항암 효능",
   "studyTypeEN": "Preclinical · Anti-cancer efficacy",
   "eyebrow": "RESEARCH POSTER · 전임상 포스터",
@@ -376,7 +376,7 @@ window.NKCL_DATA = [
    [
     "Document type",
     "자료 유형",
-    "전임상시험 결과 포스터 (4종 통합)"
+    "전임상시험 결과 (4종 통합)"
    ],
    [
     "Research field",
@@ -404,8 +404,8 @@ window.NKCL_DATA = [
   "studyNumber": "KSMCB",
   "titleKR": "RK-NKTM KIT로 활성화된 면역세포의 항암 효과",
   "titleEN": "Anti-cancer effect of immune cells activated by RK-NKTM KIT",
-  "studyTypeKR": "학술대회 초록 발표 포스터",
-  "studyTypeEN": "Conference abstract poster",
+  "studyTypeKR": "학술대회 초록 발표",
+  "studyTypeEN": "Conference abstract presentation",
   "eyebrow": "ACADEMIC PRESENTATION · 학술대회 발표",
   "intro": true,
   "introKR": "한국분자·세포생물학회(KSMCB)는 1989년 창립된 국내 최대 규모의 생명과학 학술단체입니다. 약 2만 1,000명의 회원을 보유하고 있으며, SCI 등재 국제학술지 ‘Molecules and Cells’를 발간하고 매년 국제학술대회를 개최합니다.",
@@ -436,7 +436,7 @@ window.NKCL_DATA = [
    [
     "Document type",
     "자료 유형",
-    "학술대회 초록 발표 포스터"
+    "학술대회 초록 발표"
    ]
   ],
   "pdfEN": "pdf/en/POSTER_02_KSMCB_Anti-cancer_Effect_RK-NKTM_KIT_EN.pdf",
