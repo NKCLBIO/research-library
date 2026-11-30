@@ -17,7 +17,44 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/NKCCM_01_INCI_Name_Assignment_EN.pdf",
   "pagesEN": 1,
   "sizeEN": 0.3,
-  "updatedAt": "2026-11"
+  "updatedAt": "2026-11",
+  "summary": [
+   [
+    "Assigned INCI name",
+    "부여된 INCI 명칭",
+    "Human Blood Lymphocyte Conditioned Media"
+   ],
+   [
+    "Trade name",
+    "상품명",
+    "NKCCM (Natural Killer cell conditioned media)"
+   ],
+   [
+    "Mono ID",
+    "Mono ID",
+    "32945"
+   ],
+   [
+    "Application no.",
+    "신청번호",
+    "4-02-2018-7516"
+   ],
+   [
+    "Submitted / manufactured by",
+    "신청자 및 제조사",
+    "NKCL Bio Group Inc."
+   ],
+   [
+    "Issued by",
+    "발행기관",
+    "Personal Care Products Council (PCPC), Washington, D.C."
+   ],
+   [
+    "Date issued",
+    "발행일",
+    "2018-05-17"
+   ]
+  ]
  },
  {
   "id": "nkccm-02",

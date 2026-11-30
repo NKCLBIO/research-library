@@ -78,6 +78,11 @@ tr.row:hover td{background:var(--soft)}
 .empty{padding:40px 0;text-align:center;color:var(--muted)}
 .dbox{border:1px solid var(--line);border-radius:12px;padding:24px;max-width:820px}
 .dbox h2{margin:6px 0 2px;font-size:26px}
+.sum{background:var(--soft);border-radius:12px;padding:18px 20px;margin:20px 0 0;display:grid;gap:10px}
+.sum div{display:grid;grid-template-columns:200px 1fr;gap:12px;font-size:15px}
+.sum span{color:var(--sub)}
+.sum div:first-child b{font-size:18px;color:var(--brand)}
+@media (max-width:760px){.sum div{grid-template-columns:1fr;gap:0}}
 .dl{display:grid;grid-template-columns:160px 1fr;gap:10px 16px;margin:22px 0;font-size:15px}
 .dl dt{color:var(--muted)}
 .dl dd{margin:0}
@@ -215,6 +220,7 @@ function detail(r){
  const row=(lang,code)=>`<div style="margin-top:6px"><b>${lang}</b> · ${r["pages"+code]} ${t("pages")} · ${r["size"+code]} MB</div>`;
  return `<div class="wrap sec"><button class="back" onclick="history.length>1?history.back():go('#/list/${r.category}')">${t("back")}</button>
  <div class="dbox"><div class="eyebrow">${CAT[r.category].p} · ${CAT[r.category].name}</div><h2>${esc(ttl(r))}</h2><div class="ts" style="font-size:16px">${esc(sub(r))}</div>
+ ${r.summary?`<div class="sum">${r.summary.map(s=>`<div><span>${L==="ko"?s[1]:s[0]}</span><b>${esc(s[2])}</b></div>`).join("")}</div>`:""}
  <dl class="dl"><dt>${t("study")}</dt><dd style="color:var(--blue);font-weight:600">${r.studyNumber}</dd>
  <dt>${t("cat")}</dt><dd>${CAT[r.category].name} · ${t(CAT[r.category].k)}</dd>
  <dt>${t("field")}</dt><dd>${L==="ko"?r.studyTypeKR:r.studyTypeEN}</dd>
@@ -276,7 +282,9 @@ function route(){
 }
 window.addEventListener("hashchange",route);
 let rt; window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(V.doc&&$("#vw")){V.scale=0;draw()}},200)});
-setLang(L);
+if(!Array.isArray(D)){document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+ $("#app").innerHTML=`<div class="wrap sec"><h2>Research data not found</h2><p class="lead">Open this library from its web address, or keep index.html together with data.js, assets/ and pdf/ in the same folder.</p><p class="lead">연구자료 데이터를 찾을 수 없습니다. 웹 주소로 열거나, index.html을 data.js·assets·pdf 폴더와 함께 두고 여세요.</p></div>`;}
+else setLang(L);
 </script>
 </body>
 </html>
