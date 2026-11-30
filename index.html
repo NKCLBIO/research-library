@@ -38,11 +38,14 @@ h1{font-size:32px;line-height:1.3;margin:6px 0 10px;font-weight:700;color:var(--
 .stat small{display:block;font-size:13px;color:var(--sub);margin-top:6px;line-height:1.35}
 .note{font-size:13px;color:var(--muted);margin:6px 0 0}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0 48px}
-.cat{text-align:left;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:0 0 12px 12px;padding:22px;color:var(--ink);transition:border-color .15s}
+.cat{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:0 0 12px 12px;padding:22px;color:var(--ink);transition:border-color .15s}
 .cat:hover{border-color:var(--steel)}
 .cat .p{font-size:13px;color:var(--steel)}
-.cat h2{margin:4px 0 2px;font-size:24px}
-.cat .d{color:var(--sub);font-size:15px}
+.cat h2{margin:4px 0 2px;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.cat h2 .tg{font-size:12.5px;font-weight:500;color:var(--steel);margin-left:8px;vertical-align:3px}
+.tg0{display:none}
+.h1x{font-size:20px;font-weight:600;color:var(--steel);margin-left:10px;vertical-align:4px;white-space:nowrap}
+.cat .d{color:var(--sub);font-size:13.5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.6}
 .cat .n{margin-top:14px;font-size:15px;color:var(--blue);font-weight:600}
 .cat.r{border-top-color:var(--steel)}
 .cat.p3{border-top-color:#8A9BB0}
@@ -104,6 +107,7 @@ tr.row:hover td{background:var(--soft)}
 .loading{color:var(--muted);padding:40px}
 footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px;color:var(--muted)}
 footer b{color:var(--sub);font-weight:600}
+@media (max-width:1100px) and (min-width:761px){.cat .d{white-space:normal;min-height:3.2em}.cat h2 .tg{display:block;margin:2px 0 0;min-height:1.4em}}
 @media (max-width:760px){
  h1{font-size:26px}.lead{font-size:16px}
  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat b{font-size:24px}
@@ -131,7 +135,7 @@ footer b{color:var(--sub);font-weight:600}
 <main id="app"></main>
 <footer id="foot"><div class="wrap"><b>Confidential Research Documents · Authorized Access Only</b><br><span data-t="disc"></span><br>© NKCL BIO GROUP. All rights reserved.</div></footer>
 
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script src="assets/pdfjs/pdf.min.js?v=3"></script>
 <script>
 const D = window.NKCL_DATA;
@@ -140,7 +144,7 @@ const T = {
   lead:"Explore the scientific studies and supporting research documents behind NKCL's NK cell technologies.",
   s1:"Research reports",s2:"Report documents (KR·EN)",s3:"Cosmetic ingredient safety studies",s4:"Academic posters",s5:"Languages (KR/EN)",
   snote:"34 report documents = 17 research reports × Korean and English versions.",
-  c1:"Cosmetic ingredient research",c1k:"NK Cell Conditioned Media · Cosmetic Ingredient Safety/Efficacy Reports",c2:"Preclinical research",c2k:"NK Cell Therapy · Preclinical Safety/Efficacy Study Reports",c3:"Academic presentations",c3k:"Conference Presentation Posters",
+  c1:"Cosmetic ingredient research",tg1:"NKCL NK cell conditioned media ingredient",tg2:"NKCL NK cell therapy",c1k:"NK Cell Conditioned Media · Cosmetic Ingredient Safety/Efficacy Reports",c2:"Preclinical research",c2k:"NK Cell Therapy · Preclinical Safety/Efficacy Study Reports",c3:"Academic presentations",c3k:"Conference Presentation Posters",
   items:"research items",rep:" reports · KR/EN",pst:" posters",view:"View research →",all:"All",search:"Search document name or number",
   no:"No.",study:"Document no.",title:"Document",type:"Test & assessment",pdf:"Report",det:"Details",back:"← Back",backList:"← List",
   none:"No matching research items.",pages:"pages",cat:"Category",purpose:"Purpose",field:"Test & assessment",lang:"Available documents",
@@ -151,7 +155,7 @@ const T = {
   lead:"NKCL의 NK세포 기술을 뒷받침하는 과학적 연구 및 근거자료를 확인하세요.",
   s1:"연구보고서 항목",s2:"연구보고 문서 (국문·영문)",s3:"화장품원료 안전성 시험",s4:"학술 발표 포스터",s5:"지원언어 (국문/영문)",
   snote:"연구보고 문서 34개 = 연구보고서 17개 × 국문·영문",
-  c1:"화장품 원료 연구",c1k:"NK세포배양액 화장품원료 안전성/유효성 보고서",c2:"전임상 연구",c2k:"NK세포치료제 전임상시험 결과 안전성/유효성 보고서",c3:"학술 발표",c3k:"학술대회 발표 포스터",
+  c1:"화장품 원료 연구",tg1:"NKCL의 NK세포배양액 원료명",tg2:"NKCL의 NK세포치료제명",c1k:"NK세포배양액 화장품원료 안전성/유효성 보고서",c2:"전임상 연구",c2k:"NK세포치료제 전임상시험 결과 안전성/유효성 보고서",c3:"학술 발표",c3k:"학술대회 발표 포스터",
   items:"개 항목",rep:"개 보고서 · 국문/영문",pst:"개 포스터",view:"연구자료 보기 →",all:"전체",search:"문서명 또는 문서번호 검색",
   no:"No.",study:"문서번호",title:"문서명",type:"시험 및 평가항목",pdf:"보고서",det:"상세",back:"← 뒤로",backList:"← 목록",
   none:"검색 결과가 없습니다.",pages:"페이지",cat:"카테고리",purpose:"시험 목적",field:"시험 및 평가항목",lang:"열람 가능 문서",
@@ -181,10 +185,10 @@ document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dat
 
 function home(){
  const n=c=>D.filter(r=>r.category===c).length;
- const card=(c,cls)=>`<button class="cat ${cls}" onclick="go('#/list/${c}')"><div class="p">${CAT[c].p}</div><h2>${c==="POSTER"?t("c3"):CAT[c].name}</h2>
+ const card=(c,cls)=>`<button class="cat ${cls}" onclick="go('#/list/${c}')"><div class="p">${CAT[c].p}</div><h2>${c==="POSTER"?t("c3"):CAT[c].name}${c==="POSTER"?`<span class="tg tg0"></span>`:`<span class="tg">(${t(c==="RKNK"?"tg2":"tg1")})</span>`}</h2>
   <div class="d">${t(CAT[c].kk)}</div><div class="n">${n(c)}${c==="POSTER"?t("pst"):t("rep")}</div>
   <div class="n" style="margin-top:4px">${t("view")}</div></button>`;
- return `<div class="wrap"><section class="hero"><div class="eyebrow">${t("eyebrow")}</div><h1>${t("h1")}</h1><p class="lead">${t("lead")}</p>
+ return `<div class="wrap"><section class="hero"><div class="eyebrow">${t("eyebrow")}</div><h1>${t("h1")} <span class="h1x">Technical Evidence</span></h1><p class="lead">${t("lead")}</p>
  <div class="stats">
   <div class="stat"><b>${RPT(D).length}</b><small>${t("s1")}</small></div>
   <div class="stat"><b>${RPT(D).length*2}</b><small>${t("s2")}</small></div>

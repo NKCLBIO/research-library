@@ -371,7 +371,7 @@ window.NKCL_DATA = [
   "studyTypeEN": "Preclinical · Anti-cancer efficacy",
   "eyebrow": "RESEARCH POSTER · 전임상 포스터",
   "descriptionKR": "RK-NKTM 자가면역세포 치료제의 특성과 4개 암종(유방암·폐암·간암·신장암) 전임상 효능시험 결과를 요약한 포스터 4종입니다.",
-  "descriptionEN": "Four posters summarizing RK-NKTM autologous immune cell therapy and preclinical efficacy results in four cancer models (breast, lung, liver, renal). Korean only.",
+  "descriptionEN": "Four posters summarizing RK-NKTM autologous immune cell therapy and preclinical efficacy results in four cancer models (breast, lung, liver, renal).",
   "summary": [
    [
     "Document type",
@@ -386,13 +386,16 @@ window.NKCL_DATA = [
    [
     "Language",
     "언어",
-    "국문 (Korean)"
+    "국문 · 영문 (KR · EN)"
    ]
   ],
   "pdfKR": "pdf/kr/POSTER_01_RK-NKTM_Preclinical_Posters_KR.pdf",
   "pagesKR": 4,
   "sizeKR": 1.1,
-  "updatedAt": "2026-11"
+  "updatedAt": "2026-11",
+  "pdfEN": "pdf/en/POSTER_01_RK-NKTM_Preclinical_Posters_EN.pdf",
+  "pagesEN": 4,
+  "sizeEN": 4.7
  },
  {
   "id": "poster-02",
@@ -439,6 +442,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/POSTER_02_KSMCB_Anti-cancer_Effect_RK-NKTM_KIT_EN.pdf",
   "pagesEN": 1,
   "sizeEN": 1.3,
-  "updatedAt": "2026-11"
+  "updatedAt": "2026-11",
+  "pdfKR": "pdf/kr/POSTER_02_KSMCB_Anti-cancer_Effect_RK-NKTM_KIT_KR.pdf",
+  "pagesKR": 1,
+  "sizeKR": 1.4
  }
 ];
