@@ -127,8 +127,8 @@ footer b{color:var(--sub);font-weight:600}
 <main id="app"></main>
 <footer id="foot"><div class="wrap"><b>Confidential Research Documents · Authorized Access Only</b><br><span data-t="disc"></span><br>© NKCL BIO GROUP. All rights reserved.</div></footer>
 
-<script src="data.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="data.js?v=2"></script>
+<script src="assets/pdfjs/pdf.min.js?v=2"></script>
 <script>
 const D = window.NKCL_DATA;
 const T = {
@@ -136,7 +136,7 @@ const T = {
   lead:"Explore the scientific studies and supporting research documents behind NKCL's NK cell technologies.",
   s1:"Research items",s2:"Research documents",s3:"Cosmetic ingredient safety studies",s4:"Preclinical cancer models",s5:"Languages",
   snote:"34 documents = 17 research items × Korean and English versions.",
-  c1:"Cosmetic ingredient research",c1k:"NK cell conditioned media",c2:"Preclinical research",c2k:"NK cell therapy",
+  c1:"Cosmetic ingredient research",c1k:"NK Cell Conditioned Media · Cosmetic Ingredient Safety/Efficacy Reports",c2:"Preclinical research",c2k:"NK Cell Therapy · Preclinical Study Reports",
   items:"research items",docs:"documents",view:"View research →",all:"All",search:"Search title or study no.",
   no:"No.",study:"Study no.",title:"Study title",type:"Field",pdf:"Report",det:"Details",back:"← Back",backList:"← List",
   none:"No matching research items.",pages:"pages",cat:"Category",purpose:"Purpose",field:"Field",lang:"Available reports",
@@ -147,7 +147,7 @@ const T = {
   lead:"NKCL의 NK세포 기술을 뒷받침하는 과학적 연구 및 근거자료를 확인하세요.",
   s1:"연구자료 항목",s2:"보유 연구문서",s3:"화장품 원료 안전성 시험",s4:"전임상 암종 모델",s5:"지원 언어",
   snote:"연구문서 34개 = 연구 항목 17개 × 한글·영문 보고서",
-  c1:"화장품 원료 연구",c1k:"NK면역세포배양액",c2:"전임상 연구",c2k:"NK세포치료제",
+  c1:"화장품 원료 연구",c1k:"NK세포배양액 화장품원료 안전성/유효성 보고서",c2:"전임상 연구",c2k:"NK세포치료제 전임상시험 결과보고서",
   items:"개 연구 항목",docs:"개 문서",view:"연구자료 보기 →",all:"전체",search:"시험명 또는 시험번호 검색",
   no:"No.",study:"시험번호",title:"시험명",type:"연구 분야",pdf:"보고서",det:"상세",back:"← 뒤로",backList:"← 목록",
   none:"검색 결과가 없습니다.",pages:"페이지",cat:"카테고리",purpose:"시험 목적",field:"연구 분야",lang:"열람 가능 보고서",
@@ -176,7 +176,7 @@ document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dat
 function home(){
  const n=c=>D.filter(r=>r.category===c).length;
  const card=(c,cls)=>`<button class="cat ${cls}" onclick="go('#/list/${c}')"><div class="p">${CAT[c].p}</div><h2>${CAT[c].name}</h2>
-  <div class="d">${t(CAT[c].k)} · ${t(CAT[c].kk)}</div><div class="n">${n(c)} ${t("items")} · ${n(c)*2} ${t("docs")}</div>
+  <div class="d">${t(CAT[c].kk)}</div><div class="n">${n(c)} ${t("items")} · ${n(c)*2} ${t("docs")}</div>
   <div class="n" style="margin-top:4px">${t("view")}</div></button>`;
  return `<div class="wrap"><section class="hero"><div class="eyebrow">${t("eyebrow")}</div><h1>${t("h1")}</h1><p class="lead">${t("lead")}</p>
  <div class="stats">
@@ -247,10 +247,11 @@ function viewer(r,lang){
 async function openPdf(url){
  V={doc:null,page:1,scale:0,task:null};
  try{ if(!window.pdfjsLib)throw 0;
-  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  pdfjsLib.GlobalWorkerOptions.workerSrc="assets/pdfjs/pdf.worker.min.js?v=2";
   V.doc=await pdfjsLib.getDocument(url).promise; $("#pgn").textContent=V.doc.numPages;
   $("#pgi").onchange=e=>pgGo(parseInt(e.target.value,10)||1); draw();
- }catch(e){const s=$("#stg"); if(s)s.innerHTML=`<div class="loading">${t("err")}</div>`}
+ }catch(e){const s=$("#stg"); if(!s)return; console.warn("pdf.js failed",e);
+  s.innerHTML=`<iframe src="${url}#view=FitH" title="PDF" style="width:100%;height:100%;min-height:70vh;border:0;background:#fff"></iframe><div class="loading" style="padding:10px">${t("err")}</div>`}
 }
 async function draw(){
  if(!V.doc)return; const s=$("#stg"); if(!s)return;
