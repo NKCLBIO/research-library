@@ -96,8 +96,9 @@ tr.row:hover td{background:var(--soft)}
 .ib.on{border-color:var(--brand);color:var(--brand);font-weight:700}
 .pg{font-size:14px;color:var(--sub);white-space:nowrap}
 .pg input{width:48px;height:36px;border:1px solid var(--line);border-radius:8px;text-align:center;font:inherit;color:var(--ink)}
-.stage{flex:1;overflow:auto;padding:16px;text-align:center}
-.stage canvas{background:#fff;box-shadow:0 1px 4px rgba(16,30,48,.12);max-width:none}
+.stage{flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
+.pw{margin:0 auto 12px;background:#fff;box-shadow:0 1px 4px rgba(16,30,48,.12)}
+.pw canvas{display:block;width:100%;height:100%}
 .loading{color:var(--muted);padding:40px}
 footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px;color:var(--muted)}
 footer b{color:var(--sub);font-weight:600}
@@ -113,7 +114,8 @@ footer b{color:var(--sub);font-weight:600}
  .card .b .btn{flex:1;text-align:center;margin:0;padding:11px 0;font-size:15px}
  .brand span{display:none}
  .dl{grid-template-columns:1fr;gap:2px}.dl dd{margin-bottom:10px}
- .vbar .vt{flex-basis:100%}
+ .vbar{gap:6px;padding:6px 10px}.vbar .vt{display:none}.vbar .ib{height:34px;min-width:34px;padding:0 9px;font-size:13px}.pg input{width:40px;height:34px}.hide-m2{display:none}
+ .stage{padding:8px}
  .hide-m{display:none}
  .search{width:100%}
 }
@@ -128,7 +130,7 @@ footer b{color:var(--sub);font-weight:600}
 <footer id="foot"><div class="wrap"><b>Confidential Research Documents · Authorized Access Only</b><br><span data-t="disc"></span><br>© NKCL BIO GROUP. All rights reserved.</div></footer>
 
 <script src="data.js?v=2"></script>
-<script src="assets/pdfjs/pdf.min.js?v=2"></script>
+<script src="assets/pdfjs/pdf.min.js?v=3"></script>
 <script>
 const D = window.NKCL_DATA;
 const T = {
@@ -237,37 +239,43 @@ function viewer(r,lang){
   <button class="ib" onclick="go('#/list/${r.category}')">${t("backList")}</button>
   <div class="vt">${r.studyNumber} · ${esc(ttl(r))}</div>
   <div class="grp"><a class="ib ${lang==="kr"?"on":""}" href="#/view/${r.id}/kr">KR</a><a class="ib ${lang==="en"?"on":""}" href="#/view/${r.id}/en">EN</a></div>
-  <div class="grp"><button class="ib" onclick="pgGo(V.page-1)" aria-label="Previous page">‹</button>
-   <span class="pg"><input id="pgi" inputmode="numeric" value="1" aria-label="Page"> / <span id="pgn">–</span></span>
-   <button class="ib" onclick="pgGo(V.page+1)" aria-label="Next page">›</button></div>
+  <div class="grp"><span class="pg"><input id="pgi" inputmode="numeric" value="1" aria-label="Page"> / <span id="pgn">–</span></span></div>
   <div class="grp"><button class="ib" onclick="zoom(-1)" aria-label="Zoom out">−</button><button class="ib" onclick="zoom(0)">${t("fit")}</button><button class="ib" onclick="zoom(1)" aria-label="Zoom in">+</button></div>
-  <div class="grp"><button class="ib hide-m" onclick="fs()">${t("full")}</button><a class="ib" href="${url}" target="_blank" rel="noopener">${t("newtab")}</a><a class="ib" href="${url}" download>${t("dl")}</a></div>
+  <div class="grp"><button class="ib hide-m" onclick="fs()">${t("full")}</button><a class="ib hide-m2" href="${url}" target="_blank" rel="noopener">${t("newtab")}</a><a class="ib" href="${url}" download>${t("dl")}</a></div>
  </div><div class="stage" id="stg"><div class="loading">${t("load")}</div></div></div>`;
 }
 async function openPdf(url){
- V={doc:null,page:1,scale:0,task:null};
+ if(V.io)V.io.disconnect(); V={doc:null,page:1,scale:0,io:null};
  try{ if(!window.pdfjsLib)throw 0;
-  pdfjsLib.GlobalWorkerOptions.workerSrc="assets/pdfjs/pdf.worker.min.js?v=2";
+  pdfjsLib.GlobalWorkerOptions.workerSrc="assets/pdfjs/pdf.worker.min.js?v=3";
   V.doc=await pdfjsLib.getDocument(url).promise; $("#pgn").textContent=V.doc.numPages;
-  $("#pgi").onchange=e=>pgGo(parseInt(e.target.value,10)||1); draw();
+  $("#pgi").onchange=e=>pgGo(parseInt(e.target.value,10)||1); build();
  }catch(e){const s=$("#stg"); if(!s)return; console.warn("pdf.js failed",e);
   s.innerHTML=`<iframe src="${url}#view=FitH" title="PDF" style="width:100%;height:100%;min-height:70vh;border:0;background:#fff"></iframe><div class="loading" style="padding:10px">${t("err")}</div>`}
 }
-async function draw(){
- if(!V.doc)return; const s=$("#stg"); if(!s)return;
- const pg=await V.doc.getPage(V.page), base=pg.getViewport({scale:1});
- if(!V.scale)V.scale=Math.min(2,(s.clientWidth-32)/base.width);
- const dpr=window.devicePixelRatio||1, vp=pg.getViewport({scale:V.scale*dpr});
- const c=document.createElement("canvas"); c.width=vp.width; c.height=vp.height;
- c.style.width=(vp.width/dpr)+"px"; c.style.height=(vp.height/dpr)+"px";
- if(V.task)V.task.cancel(); V.task=pg.render({canvasContext:c.getContext("2d"),viewport:vp});
- try{await V.task.promise}catch(e){return}
- s.innerHTML=""; s.appendChild(c); s.scrollTop=0; $("#pgi").value=V.page;
+async function build(keep){
+ const s=$("#stg"); if(!V.doc||!s)return; const at=keep||1;
+ const b=(await V.doc.getPage(1)).getViewport({scale:1});
+ if(!V.scale)V.scale=Math.min(2,(s.clientWidth-24)/b.width);
+ if(V.io)V.io.disconnect(); s.innerHTML="";
+ V.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)paint(e.target)}),{root:s,rootMargin:"1200px 0px"});
+ for(let i=1;i<=V.doc.numPages;i++){const d=document.createElement("div");d.className="pw";d.dataset.n=i;
+  d.style.width=Math.round(b.width*V.scale)+"px";d.style.height=Math.round(b.height*V.scale)+"px";s.appendChild(d);V.io.observe(d)}
+ s.onscroll=()=>{const y=s.scrollTop+s.clientHeight/3;let n=1;for(const d of s.children){if(d.offsetTop<=y)n=+d.dataset.n;else break}
+  if(n!==V.page){V.page=n;const i=$("#pgi");if(i&&document.activeElement!==i)i.value=n}};
+ if(at>1)pgGo(at);
 }
-function pgGo(n){if(!V.doc)return;V.page=Math.min(Math.max(1,n),V.doc.numPages);draw()}
-function zoom(d){if(!V.doc)return;V.scale=d===0?0:Math.min(4,Math.max(.4,V.scale*(d>0?1.2:1/1.2)));draw()}
-function fs(){const e=$("#vw");if(document.fullscreenElement)document.exitFullscreen();else if(e&&e.requestFullscreen)e.requestFullscreen().then(()=>{V.scale=0;draw()}).catch(()=>{})}
-document.addEventListener("keydown",e=>{if(!V.doc||!$("#vw")||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")pgGo(V.page+1);if(e.key==="ArrowLeft")pgGo(V.page-1)});
+async function paint(d){
+ const sc=V.scale; if(d.dataset.r==sc)return; d.dataset.r=sc;
+ const pg=await V.doc.getPage(+d.dataset.n), dpr=Math.min(window.devicePixelRatio||1,2), vp=pg.getViewport({scale:sc*dpr});
+ const c=document.createElement("canvas"); c.width=vp.width; c.height=vp.height;
+ d.style.width=Math.round(vp.width/dpr)+"px"; d.style.height=Math.round(vp.height/dpr)+"px";
+ try{await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise}catch(e){return}
+ if(V.scale!==sc)return; d.innerHTML=""; d.appendChild(c);
+}
+function pgGo(n){const s=$("#stg");if(!V.doc||!s)return;n=Math.min(Math.max(1,n),V.doc.numPages);const d=s.querySelector(`[data-n="${n}"]`);if(d)s.scrollTop=d.offsetTop-8;V.page=n;$("#pgi").value=n}
+function zoom(d){if(!V.doc)return;const at=V.page;V.scale=d===0?0:Math.min(4,Math.max(.4,V.scale*(d>0?1.2:1/1.2)));build(at)}
+function fs(){const e=$("#vw");if(document.fullscreenElement)document.exitFullscreen();else if(e&&e.requestFullscreen)e.requestFullscreen().then(()=>{V.scale=0;build(V.page)}).catch(()=>{})}
 
 function render(html){$("#app").innerHTML=html;
  const q=$("#q"); if(q)q.oninput=e=>{st.q=e.target.value;st.page=1;const pos=e.target.selectionStart;render(list());const n=$("#q");n.focus();n.setSelectionRange(pos,pos)};}
@@ -282,7 +290,7 @@ function route(){
  if(p[0]!=="view")window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);
-let rt; window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(V.doc&&$("#vw")){V.scale=0;draw()}},200)});
+let rt; window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(V.doc&&$("#vw")){V.scale=0;build(V.page)}},200)});
 if(!Array.isArray(D)){document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
  $("#app").innerHTML=`<div class="wrap sec"><h2>Research data not found</h2><p class="lead">Open this library from its web address, or keep index.html together with data.js, assets/ and pdf/ in the same folder.</p><p class="lead">연구자료 데이터를 찾을 수 없습니다. 웹 주소로 열거나, index.html을 data.js·assets·pdf 폴더와 함께 두고 여세요.</p></div>`;}
 else setLang(L);
