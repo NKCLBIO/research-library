@@ -45,6 +45,8 @@ h1{font-size:32px;line-height:1.3;margin:6px 0 10px;font-weight:700;color:var(--
 .cat .d{color:var(--sub);font-size:15px}
 .cat .n{margin-top:14px;font-size:15px;color:var(--blue);font-weight:600}
 .cat.r{border-top-color:var(--steel)}
+.cat.p3{border-top-color:#8A9BB0}
+.cats{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sec{padding-top:28px;padding-bottom:48px}
 .back{border:0;background:none;color:var(--blue);padding:0;font-size:15px;margin-bottom:14px}
 .ltop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
@@ -129,35 +131,37 @@ footer b{color:var(--sub);font-weight:600}
 <main id="app"></main>
 <footer id="foot"><div class="wrap"><b>Confidential Research Documents · Authorized Access Only</b><br><span data-t="disc"></span><br>© NKCL BIO GROUP. All rights reserved.</div></footer>
 
-<script src="data.js?v=2"></script>
+<script src="data.js?v=4"></script>
 <script src="assets/pdfjs/pdf.min.js?v=3"></script>
 <script>
 const D = window.NKCL_DATA;
 const T = {
  en:{lib:"Digital Research Library",eyebrow:"NKCL BIO GROUP · Digital Research Library",h1:"Scientific evidence. Research integrity.",
   lead:"Explore the scientific studies and supporting research documents behind NKCL's NK cell technologies.",
-  s1:"Research items",s2:"Research documents",s3:"Cosmetic ingredient safety studies",s4:"Preclinical cancer models",s5:"Languages",
-  snote:"34 documents = 17 research items × Korean and English versions.",
-  c1:"Cosmetic ingredient research",c1k:"NK Cell Conditioned Media · Cosmetic Ingredient Safety/Efficacy Reports",c2:"Preclinical research",c2k:"NK Cell Therapy · Preclinical Study Reports",
-  items:"research items",docs:"documents",view:"View research →",all:"All",search:"Search title or study no.",
-  no:"No.",study:"Study no.",title:"Study title",type:"Field",pdf:"Report",det:"Details",back:"← Back",backList:"← List",
-  none:"No matching research items.",pages:"pages",cat:"Category",purpose:"Purpose",field:"Field",lang:"Available reports",
+  s1:"Research reports",s2:"Report documents (KR·EN)",s3:"Cosmetic ingredient safety studies",s4:"Academic posters",s5:"Languages (KR/EN)",
+  snote:"34 report documents = 17 research reports × Korean and English versions.",
+  c1:"Cosmetic ingredient research",c1k:"NK Cell Conditioned Media · Cosmetic Ingredient Safety/Efficacy Reports",c2:"Preclinical research",c2k:"NK Cell Therapy · Preclinical Safety/Efficacy Study Reports",c3:"Academic presentations",c3k:"Conference Presentation Posters",
+  items:"research items",rep:" reports · KR/EN",pst:" posters",view:"View research →",all:"All",search:"Search document name or number",
+  no:"No.",study:"Document no.",title:"Document",type:"Test & assessment",pdf:"Report",det:"Details",back:"← Back",backList:"← List",
+  none:"No matching research items.",pages:"pages",cat:"Category",purpose:"Purpose",field:"Test & assessment",lang:"Available documents",
   open:"Open",dl:"Download",newtab:"New window",full:"Full screen",fit:"Fit",load:"Loading document…",
-  err:"The document could not be displayed here. Use New window or Download.",
-  disc:"Preclinical and safety study documents are provided for reference. They do not indicate clinical efficacy or regulatory approval."},
+  err:"The document could not be displayed here. Use New window.",
+  disc:"Safety study reports were conducted by an external testing facility (Biotoxtech) under the Good Laboratory Practice (GLP) regulations of the Ministry of Food and Drug Safety (MFDS). Preclinical data do not indicate clinical efficacy or regulatory approval."},
  ko:{lib:"디지털 연구자료실",eyebrow:"NKCL BIO GROUP · 디지털 연구자료실",h1:"과학적 근거, 연구의 신뢰",
   lead:"NKCL의 NK세포 기술을 뒷받침하는 과학적 연구 및 근거자료를 확인하세요.",
-  s1:"연구자료 항목",s2:"보유 연구문서",s3:"화장품 원료 안전성 시험",s4:"전임상 암종 모델",s5:"지원 언어",
-  snote:"연구문서 34개 = 연구 항목 17개 × 한글·영문 보고서",
-  c1:"화장품 원료 연구",c1k:"NK세포배양액 화장품원료 안전성/유효성 보고서",c2:"전임상 연구",c2k:"NK세포치료제 전임상시험 결과보고서",
-  items:"개 연구 항목",docs:"개 문서",view:"연구자료 보기 →",all:"전체",search:"시험명 또는 시험번호 검색",
-  no:"No.",study:"시험번호",title:"시험명",type:"연구 분야",pdf:"보고서",det:"상세",back:"← 뒤로",backList:"← 목록",
-  none:"검색 결과가 없습니다.",pages:"페이지",cat:"카테고리",purpose:"시험 목적",field:"연구 분야",lang:"열람 가능 보고서",
+  s1:"연구보고서 항목",s2:"연구보고 문서 (국문·영문)",s3:"화장품원료 안전성 시험",s4:"학술 발표 포스터",s5:"지원언어 (국문/영문)",
+  snote:"연구보고 문서 34개 = 연구보고서 17개 × 국문·영문",
+  c1:"화장품 원료 연구",c1k:"NK세포배양액 화장품원료 안전성/유효성 보고서",c2:"전임상 연구",c2k:"NK세포치료제 전임상시험 결과 안전성/유효성 보고서",c3:"학술 발표",c3k:"학술대회 발표 포스터",
+  items:"개 항목",rep:"개 보고서 · 국문/영문",pst:"개 포스터",view:"연구자료 보기 →",all:"전체",search:"문서명 또는 문서번호 검색",
+  no:"No.",study:"문서번호",title:"문서명",type:"시험 및 평가항목",pdf:"보고서",det:"상세",back:"← 뒤로",backList:"← 목록",
+  none:"검색 결과가 없습니다.",pages:"페이지",cat:"카테고리",purpose:"시험 목적",field:"시험 및 평가항목",lang:"열람 가능 문서",
   open:"열람",dl:"다운로드",newtab:"새 창",full:"전체화면",fit:"맞춤",load:"문서를 불러오는 중…",
-  err:"이 화면에서 문서를 표시할 수 없습니다. 새 창 또는 다운로드를 이용하세요.",
-  disc:"전임상 및 안전성 시험 자료는 참고용으로 제공되며, 임상적 효능이나 규제기관의 승인을 의미하지 않습니다."}
+  err:"이 화면에서 문서를 표시할 수 없습니다. 새 창으로 열어 주세요.",
+  disc:"본 안전성 시험 보고서는 식품의약품안전처(MFDS) 비임상시험관리기준(GLP)에 따라 외부 전문 시험기관(Biotoxtech)에 의뢰하여 수행된 결과 보고서입니다. 전임상 자료는 임상적 효능이나 규제기관의 승인을 의미하지 않습니다."}
 };
-const CAT = {NKCCM:{name:"NKCCM",k:"c1",kk:"c1k",p:"PART 01"},RKNK:{name:"RKNK™",k:"c2",kk:"c2k",p:"PART 02"}};
+const CAT = {RKNK:{name:"RK-NKTM",k:"c2",kk:"c2k",p:"PART 01"},NKCCM:{name:"NKCCM",k:"c1",kk:"c1k",p:"PART 02"},POSTER:{name:"Academic Presentations",k:"c3",kk:"c3k",p:"PART 03"}};
+const RPT=D=>D.filter(r=>r.category!=="POSTER");
+const has=(r,c)=>!!r["pdf"+c];
 const PER = 6;
 let L = (()=>{try{return localStorage.getItem("nkcl-lang")||"en"}catch(e){return "en"}})();
 let st = {cat:"ALL",q:"",page:1};
@@ -177,29 +181,29 @@ document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dat
 
 function home(){
  const n=c=>D.filter(r=>r.category===c).length;
- const card=(c,cls)=>`<button class="cat ${cls}" onclick="go('#/list/${c}')"><div class="p">${CAT[c].p}</div><h2>${CAT[c].name}</h2>
-  <div class="d">${t(CAT[c].kk)}</div><div class="n">${n(c)} ${t("items")} · ${n(c)*2} ${t("docs")}</div>
+ const card=(c,cls)=>`<button class="cat ${cls}" onclick="go('#/list/${c}')"><div class="p">${CAT[c].p}</div><h2>${c==="POSTER"?t("c3"):CAT[c].name}</h2>
+  <div class="d">${t(CAT[c].kk)}</div><div class="n">${n(c)}${c==="POSTER"?t("pst"):t("rep")}</div>
   <div class="n" style="margin-top:4px">${t("view")}</div></button>`;
  return `<div class="wrap"><section class="hero"><div class="eyebrow">${t("eyebrow")}</div><h1>${t("h1")}</h1><p class="lead">${t("lead")}</p>
  <div class="stats">
-  <div class="stat"><b>${D.length}</b><small>${t("s1")}</small></div>
-  <div class="stat"><b>${D.length*2}</b><small>${t("s2")}</small></div>
+  <div class="stat"><b>${RPT(D).length}</b><small>${t("s1")}</small></div>
+  <div class="stat"><b>${RPT(D).length*2}</b><small>${t("s2")}</small></div>
   <div class="stat"><b>${D.filter(r=>r.category==="NKCCM"&&r.studyNumber!=="INCI").length}</b><small>${t("s3")}</small></div>
-  <div class="stat"><b>${D.filter(r=>/^K2/.test(r.studyNumber)).length}</b><small>${t("s4")}</small></div>
+  <div class="stat"><b>${D.filter(r=>r.category==="POSTER").length}</b><small>${t("s4")}</small></div>
   <div class="stat"><b>2</b><small>${t("s5")}</small></div></div>
  <p class="note">${t("snote")}</p></section>
- <div class="cats">${card("NKCCM","")}${card("RKNK","r")}</div></div>`;
+ <div class="cats">${card("RKNK","")}${card("NKCCM","r")}${card("POSTER","p3")}</div></div>`;
 }
 
 function filtered(){const q=st.q.trim().toLowerCase();
- return D.filter(r=>(st.cat==="ALL"||r.category===st.cat)&&(!q||[r.studyNumber,r.titleKR,r.titleEN].join(" ").toLowerCase().includes(q)));}
+ return D.filter(r=>(st.cat==="ALL"||r.category===st.cat)&&(!q||[r.studyNumber,r.titleKR,r.titleEN,CAT[r.category].name,r.category].join(" ").toLowerCase().includes(q)));}
 
 function list(){
  const rows=filtered(), pages=Math.max(1,Math.ceil(rows.length/PER));
  if(st.page>pages)st.page=pages;
  const view=rows.slice((st.page-1)*PER,st.page*PER);
- const head=st.cat==="ALL"?`NKCCM · RKNK™`:CAT[st.cat].name;
- const pdfBtns=r=>`<a class="btn" href="#/view/${r.id}/kr" onclick="event.stopPropagation()">KR</a><a class="btn fill" href="#/view/${r.id}/en" onclick="event.stopPropagation()">EN</a>`;
+ const head=st.cat==="ALL"?`RK-NKTM · NKCCM · ${t("c3")}`:(st.cat==="POSTER"?t("c3"):CAT[st.cat].name);
+ const pdfBtns=r=>(has(r,"KR")?`<a class="btn" href="#/view/${r.id}/kr" onclick="event.stopPropagation()">KR</a>`:"")+(has(r,"EN")?`<a class="btn fill" href="#/view/${r.id}/en" onclick="event.stopPropagation()">EN</a>`:"");
  const tr=view.map(r=>`<tr class="row" onclick="go('#/item/${r.id}')"><td class="no">${String(r.order).padStart(2,"0")}</td><td class="sn">${r.studyNumber}</td>
   <td><div class="tt">${esc(ttl(r))}</div><div class="ts">${esc(sub(r))}</div></td><td class="ty">${L==="ko"?r.studyTypeKR:r.studyTypeEN}</td>
   <td class="acts">${pdfBtns(r)}<a class="btn ghost" href="#/item/${r.id}" onclick="event.stopPropagation()">${t("det")}</a></td></tr>`).join("");
@@ -211,7 +215,7 @@ function list(){
  return `<div class="wrap sec"><button class="back" onclick="go('#/')">${t("back")}</button>
  <div class="ltop"><div><h2>${head}</h2><p>${rows.length} ${t("items")}</p></div>
  <input class="search" id="q" type="search" placeholder="${t("search")}" value="${esc(st.q)}" aria-label="${t("search")}"></div>
- <div class="tabs">${["ALL","NKCCM","RKNK"].map(c=>`<button class="${st.cat===c?"on":""}" onclick="go('#/list/${c}')">${c==="ALL"?t("all"):CAT[c].name}</button>`).join("")}</div>
+ <div class="tabs">${["ALL","RKNK","NKCCM","POSTER"].map(c=>`<button class="${st.cat===c?"on":""}" onclick="go('#/list/${c}')">${c==="ALL"?t("all"):(c==="POSTER"?t("c3"):CAT[c].name)}</button>`).join("")}</div>
  <div id="res">${rows.length?`<table><thead><tr><th>${t("no")}</th><th>${t("study")}</th><th>${t("title")}</th><th>${t("type")}</th><th style="text-align:right">${t("pdf")}</th></tr></thead><tbody>${tr}</tbody></table><div class="cards">${cards}</div>
  ${pages>1?`<div class="pager">${pg}</div>`:""}`:`<div class="empty">${t("none")}</div>`}</div></div>`;
 }
@@ -221,15 +225,15 @@ function detail(r){
  if(!r)return list();
  const row=(lang,code)=>`<div style="margin-top:6px"><b>${lang}</b> · ${r["pages"+code]} ${t("pages")} · ${r["size"+code]} MB</div>`;
  return `<div class="wrap sec"><button class="back" onclick="history.length>1?history.back():go('#/list/${r.category}')">${t("back")}</button>
- <div class="dbox"><div class="eyebrow">${CAT[r.category].p} · ${CAT[r.category].name}</div><h2>${esc(ttl(r))}</h2><div class="ts" style="font-size:16px">${esc(sub(r))}</div>
+ <div class="dbox"><div class="eyebrow">${r.eyebrow||(CAT[r.category].p+" · "+(r.category==="POSTER"?t("c3"):CAT[r.category].name))}</div><h2>${esc(ttl(r))}</h2><div class="ts" style="font-size:16px">${esc(sub(r))}</div>
+ ${r.intro?`<p class="lead" style="margin:16px 0 0;font-size:15px">${esc(L==="ko"?r.introKR:r.introEN)}</p>`:""}
  ${r.summary?`<div class="sum">${r.summary.map(s=>`<div><span>${L==="ko"?s[1]:s[0]}</span><b>${esc(s[2])}</b></div>`).join("")}</div>`:""}
  <dl class="dl"><dt>${t("study")}</dt><dd style="color:var(--blue);font-weight:600">${r.studyNumber}</dd>
- <dt>${t("cat")}</dt><dd>${CAT[r.category].name} · ${t(CAT[r.category].k)}</dd>
+ <dt>${t("cat")}</dt><dd>${r.category==="POSTER"?t("c3"):CAT[r.category].name+" · "+t(CAT[r.category].k)}</dd>
  <dt>${t("field")}</dt><dd>${L==="ko"?r.studyTypeKR:r.studyTypeEN}</dd>
  <dt>${t("purpose")}</dt><dd>${esc(L==="ko"?r.descriptionKR:r.descriptionEN)}</dd>
- <dt>${t("lang")}</dt><dd>${row("KR","KR")}${row("EN","EN")}</dd></dl>
- <div class="dacts"><a class="btn" href="#/view/${r.id}/kr">KR ${t("open")}</a><a class="btn fill" href="#/view/${r.id}/en">EN ${t("open")}</a>
- <a class="btn ghost" href="${r.pdfKR}" download>KR ${t("dl")}</a><a class="btn ghost" href="${r.pdfEN}" download>EN ${t("dl")}</a></div></div></div>`;
+ <dt>${t("lang")}</dt><dd>${has(r,"KR")?row("KR","KR"):""}${has(r,"EN")?row("EN","EN"):""}</dd></dl>
+ <div class="dacts">${has(r,"KR")?`<a class="btn" href="#/view/${r.id}/kr">KR</a>`:""}${has(r,"EN")?`<a class="btn fill" href="#/view/${r.id}/en">EN</a>`:""}</div></div></div>`;
 }
 
 let V={doc:null,page:1,scale:0,task:null};
@@ -238,10 +242,10 @@ function viewer(r,lang){
  return `<div class="viewer" id="vw"><div class="vbar">
   <button class="ib" onclick="go('#/list/${r.category}')">${t("backList")}</button>
   <div class="vt">${r.studyNumber} · ${esc(ttl(r))}</div>
-  <div class="grp"><a class="ib ${lang==="kr"?"on":""}" href="#/view/${r.id}/kr">KR</a><a class="ib ${lang==="en"?"on":""}" href="#/view/${r.id}/en">EN</a></div>
+  <div class="grp">${has(r,"KR")?`<a class="ib ${lang==="kr"?"on":""}" href="#/view/${r.id}/kr">KR</a>`:""}${has(r,"EN")?`<a class="ib ${lang==="en"?"on":""}" href="#/view/${r.id}/en">EN</a>`:""}</div>
   <div class="grp"><span class="pg"><input id="pgi" inputmode="numeric" value="1" aria-label="Page"> / <span id="pgn">–</span></span></div>
   <div class="grp"><button class="ib" onclick="zoom(-1)" aria-label="Zoom out">−</button><button class="ib" onclick="zoom(0)">${t("fit")}</button><button class="ib" onclick="zoom(1)" aria-label="Zoom in">+</button></div>
-  <div class="grp"><button class="ib hide-m" onclick="fs()">${t("full")}</button><a class="ib hide-m2" href="${url}" target="_blank" rel="noopener">${t("newtab")}</a><a class="ib" href="${url}" download>${t("dl")}</a></div>
+  <div class="grp"><button class="ib hide-m" onclick="fs()">${t("full")}</button><a class="ib hide-m2" href="${url}" target="_blank" rel="noopener">${t("newtab")}</a></div>
  </div><div class="stage" id="stg"><div class="loading">${t("load")}</div></div></div>`;
 }
 async function openPdf(url){
@@ -282,9 +286,9 @@ function render(html){$("#app").innerHTML=html;
 function route(){
  const p=location.hash.replace(/^#\/?/,"").split("/"); const foot=$("#foot");
  foot.style.display=p[0]==="view"?"none":"";
- if(p[0]==="list"){const c=["NKCCM","RKNK","ALL"].includes(p[1])?p[1]:"ALL"; if(st.cat!==c){st.cat=c;st.page=1} render(list())}
+ if(p[0]==="list"){const c=["NKCCM","RKNK","POSTER","ALL"].includes(p[1])?p[1]:"ALL"; if(st.cat!==c){st.cat=c;st.page=1} render(list())}
  else if(p[0]==="item")render(detail(D.find(r=>r.id===p[1])));
- else if(p[0]==="view"){const r=D.find(x=>x.id===p[1]); if(!r)return render(home()); const lg=p[2]==="kr"?"kr":"en";
+ else if(p[0]==="view"){const r=D.find(x=>x.id===p[1]); if(!r)return render(home()); let lg=p[2]==="kr"?"kr":"en"; if(!has(r,lg.toUpperCase()))lg=lg==="kr"?"en":"kr";
   render(viewer(r,lg)); openPdf(r[lg==="kr"?"pdfKR":"pdfEN"]);}
  else render(home());
  if(p[0]!=="view")window.scrollTo(0,0);
