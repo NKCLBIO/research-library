@@ -37,6 +37,8 @@ h1{font-size:32px;line-height:1.3;margin:6px 0 10px;font-weight:700;color:var(--
 .stat b{display:block;font-size:30px;line-height:1.1;color:var(--brand)}
 .stat small{display:block;font-size:13px;color:var(--sub);margin-top:6px;line-height:1.35}
 .note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.sumb{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:22px 0 0;padding:18px 22px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 12px 12px 0}.sumb .p{font-size:13px;color:var(--steel)}.sumb h2{margin:2px 0;font-size:22px}.sumb .d{color:var(--sub);font-size:13.5px}.sacts{display:flex;gap:8px;flex-shrink:0}
+@media(max-width:640px){.sumb{flex-direction:column;align-items:flex-start}}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0 48px}
 .cat{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:0 0 12px 12px;padding:22px;color:var(--ink);transition:border-color .15s}
 .cat:hover{border-color:var(--steel)}
@@ -135,29 +137,33 @@ footer b{color:var(--sub);font-weight:600}
 <main id="app"></main>
 <footer id="foot"><div class="wrap"><b>Confidential Research Documents · Authorized Access Only</b><br><span data-t="disc"></span><br>© NKCL BIO GROUP. All rights reserved.</div></footer>
 
-<script src="data.js?v=6"></script>
+<script src="data.js?v=7"></script>
 <script src="assets/pdfjs/pdf.min.js?v=3"></script>
 <script>
 const D = window.NKCL_DATA;
+const SUM={id:"summary",category:"SUMMARY",studyNumber:"RK-NKTM",titleKR:"전임상 근거 요약서",titleEN:"Preclinical Evidence Summary",pdfKR:"pdf/summary/NKCL_RK-NKTM_Preclinical_Evidence_Summary_KR.pdf?v=9",pdfEN:"pdf/summary/NKCL_RK-NKTM_Preclinical_Evidence_Summary_EN.pdf?v=9"};
+const FIND=id=>id==="summary"?SUM:D.find(r=>r.id===id);
 const T = {
  en:{lib:"Digital Research Library",eyebrow:"NKCL BIO GROUP · Digital Research Library",h1:"Scientific evidence. Research integrity.",
   lead:"Explore the scientific studies and supporting research documents behind NKCL's NK cell technologies.",
+  sumP:"Summary",sumH:"Preclinical Evidence Summary",sumD:"4 tumor models · cisplatin comparison · GLP safety · Korean regulatory pathway (10 pages)",sumK:"Korean",sumE:"English",
   s1:"Research reports",s2:"Report documents (KR·EN)",s3:"Cosmetic ingredient safety studies",s4:"Academic posters",s5:"Languages (KR/EN)",
   snote:"34 report documents = 17 research reports × Korean and English versions.",
   c1:"Cosmetic ingredient research",tg1:"NKCL NK cell conditioned media ingredient",tg2:"NKCL NK cell therapy",c1k:"NK Cell Conditioned Media · Cosmetic Ingredient Safety/Efficacy Reports",c2:"Preclinical research",c2k:"NK Cell Therapy · Preclinical Safety/Efficacy Study Reports",c3:"Academic presentations",c3k:"Conference Presentation Posters",
   items:"research items",rep:" reports · KR/EN",pst:" posters",view:"View research →",all:"All",search:"Search document name or number",
-  no:"No.",study:"Document no.",title:"Document",type:"Test & assessment",pdf:"Report",det:"Details",back:"← Back",backList:"← List",
+  no:"No.",study:"Document no.",title:"Document",type:"Test & assessment",pdf:"Report",det:"Details",back:"← Back",backList:"← List",bHome:"← Home",
   none:"No matching research items.",pages:"pages",cat:"Category",purpose:"Purpose",field:"Test & assessment",lang:"Available documents",
   open:"Open",dl:"Download",newtab:"New window",full:"Full screen",fit:"Fit",load:"Loading document…",
   err:"The document could not be displayed here. Use New window.",
   disc:"Safety study reports were conducted by an external testing facility (Biotoxtech) under the Good Laboratory Practice (GLP) regulations of the Ministry of Food and Drug Safety (MFDS). Preclinical data do not indicate clinical efficacy or regulatory approval."},
  ko:{lib:"디지털 연구자료실",eyebrow:"NKCL BIO GROUP · 디지털 연구자료실",h1:"과학적 근거, 연구의 신뢰",
   lead:"NKCL의 NK세포 기술을 뒷받침하는 과학적 연구 및 근거자료를 확인하세요.",
+  sumP:"요약 자료",sumH:"전임상 근거 요약서",sumD:"4개 암종 효능 · 시스플라틴 비교 · GLP 안전성 · 국내 제도 (10쪽)",sumK:"국문",sumE:"영문",
   s1:"연구보고서 항목",s2:"연구보고 문서 (국문·영문)",s3:"화장품원료 안전성 시험",s4:"학술 발표 포스터",s5:"지원언어 (국문/영문)",
   snote:"연구보고 문서 34개 = 연구보고서 17개 × 국문·영문",
   c1:"화장품 원료 연구",tg1:"NKCL의 NK세포배양액 원료명",tg2:"NKCL의 NK세포치료제명",c1k:"NK세포배양액 화장품원료 안전성/유효성 보고서",c2:"전임상 연구",c2k:"NK세포치료제 전임상시험 결과 안전성/유효성 보고서",c3:"학술 발표",c3k:"학술대회 발표 포스터",
   items:"개 항목",rep:"개 보고서 · 국문/영문",pst:"개 포스터",view:"연구자료 보기 →",all:"전체",search:"문서명 또는 문서번호 검색",
-  no:"No.",study:"문서번호",title:"문서명",type:"시험 및 평가항목",pdf:"보고서",det:"상세",back:"← 뒤로",backList:"← 목록",
+  no:"No.",study:"문서번호",title:"문서명",type:"시험 및 평가항목",pdf:"보고서",det:"상세",back:"← 뒤로",backList:"← 목록",bHome:"← 홈",
   none:"검색 결과가 없습니다.",pages:"페이지",cat:"카테고리",purpose:"시험 목적",field:"시험 및 평가항목",lang:"열람 가능 문서",
   open:"열람",dl:"다운로드",newtab:"새 창",full:"전체화면",fit:"맞춤",load:"문서를 불러오는 중…",
   err:"이 화면에서 문서를 표시할 수 없습니다. 새 창으로 열어 주세요.",
@@ -195,7 +201,9 @@ function home(){
   <div class="stat"><b>${D.filter(r=>r.category==="NKCCM"&&r.studyNumber!=="INCI").length}</b><small>${t("s3")}</small></div>
   <div class="stat"><b>${D.filter(r=>r.category==="POSTER").length}</b><small>${t("s4")}</small></div>
   <div class="stat"><b>2</b><small>${t("s5")}</small></div></div>
- <p class="note">${t("snote")}</p></section>
+ <p class="note">${t("snote")}</p>
+ <div class="sumb"><div><div class="p">RK-NKTM · ${t("sumP")}</div><h2>${t("sumH")}</h2><div class="d">${t("sumD")}</div></div>
+ <div class="sacts"><a class="btn" href="#/view/summary/kr">${t("sumK")}</a><a class="btn fill" href="#/view/summary/en">${t("sumE")}</a></div></div></section>
  <div class="cats">${card("RKNK","")}${card("NKCCM","r")}${card("POSTER","p3")}</div></div>`;
 }
 
@@ -244,7 +252,7 @@ let V={doc:null,page:1,scale:0,task:null};
 function viewer(r,lang){
  const code=lang==="kr"?"KR":"EN", url=r["pdf"+code];
  return `<div class="viewer" id="vw"><div class="vbar">
-  <button class="ib" onclick="go('#/list/${r.category}')">${t("backList")}</button>
+  <button class="ib" onclick="go('${r.id==="summary"?"#/":"#/list/"+r.category}')">${r.id==="summary"?t("bHome"):t("backList")}</button>
   <div class="vt">${r.studyNumber} · ${esc(ttl(r))}</div>
   <div class="grp">${has(r,"KR")?`<a class="ib ${lang==="kr"?"on":""}" href="#/view/${r.id}/kr">KR</a>`:""}${has(r,"EN")?`<a class="ib ${lang==="en"?"on":""}" href="#/view/${r.id}/en">EN</a>`:""}</div>
   <div class="grp"><span class="pg"><input id="pgi" inputmode="numeric" value="1" aria-label="Page"> / <span id="pgn">–</span></span></div>
@@ -292,7 +300,7 @@ function route(){
  foot.style.display=p[0]==="view"?"none":"";
  if(p[0]==="list"){const c=["NKCCM","RKNK","POSTER","ALL"].includes(p[1])?p[1]:"ALL"; if(st.cat!==c){st.cat=c;st.page=1} render(list())}
  else if(p[0]==="item")render(detail(D.find(r=>r.id===p[1])));
- else if(p[0]==="view"){const r=D.find(x=>x.id===p[1]); if(!r)return render(home()); let lg=p[2]==="kr"?"kr":"en"; if(!has(r,lg.toUpperCase()))lg=lg==="kr"?"en":"kr";
+ else if(p[0]==="view"){const r=FIND(p[1]); if(!r)return render(home()); let lg=p[2]==="kr"?"kr":"en"; if(!has(r,lg.toUpperCase()))lg=lg==="kr"?"en":"kr";
   render(viewer(r,lg)); openPdf(r[lg==="kr"?"pdfKR":"pdfEN"]);}
  else render(home());
  if(p[0]!=="view")window.scrollTo(0,0);
