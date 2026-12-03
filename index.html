@@ -136,7 +136,7 @@ footer b{color:var(--sub);font-weight:600}
 <body>
 <header><div class="wrap hbar">
  <button class="brand" onclick="go('#/')" aria-label="Home"><img src="assets/logo.png" alt="NKCL Bio Group"><span data-t="lib"></span></button>
- <div class="lang"><button data-l="en">EN</button><button data-l="ko">KR</button></div>
+ <div class="lang"><button data-l="ko">KR</button><button data-l="en">EN</button></div>
 </div></header>
 <main id="app"></main>
 <footer id="foot"><div class="wrap"><b>Confidential Research Documents · Authorized Access Only</b><br><span data-t="disc"></span><br>© NKCL BIO GROUP. All rights reserved.</div></footer>
@@ -145,7 +145,7 @@ footer b{color:var(--sub);font-weight:600}
 <script src="assets/pdfjs/pdf.min.js?v=3"></script>
 <script>
 const D = window.NKCL_DATA;
-const SUM={id:"summary",category:"SUMMARY",studyNumber:"RK-NKTM",titleKR:"전임상 근거 요약서",titleEN:"Preclinical Evidence Summary",pdfKR:"pdf/summary/NKCL_RK-NKTM_Preclinical_Evidence_Summary_KR.pdf?v=9",pdfEN:"pdf/summary/NKCL_RK-NKTM_Preclinical_Evidence_Summary_EN.pdf?v=9"};
+const SUM={id:"summary",category:"SUMMARY",studyNumber:"RK-NKTM",titleKR:"전임상 근거 요약서",titleEN:"Preclinical Evidence Summary",pdfKR:"pdf/summary/NKCL_RK-NKTM_Preclinical_Evidence_Summary_KR.pdf?v=10",pdfEN:"pdf/summary/NKCL_RK-NKTM_Preclinical_Evidence_Summary_EN.pdf?v=10"};
 const FIND=id=>id==="summary"?SUM:D.find(r=>r.id===id);
 const T = {
  en:{lib:"Digital Research Library",eyebrow:"NKCL BIO GROUP · Digital Research Library",h1:"Scientific evidence. Research integrity.",
