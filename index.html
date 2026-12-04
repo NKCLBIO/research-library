@@ -65,8 +65,8 @@ h1{font-size:32px;line-height:1.3;margin:6px 0 10px;font-weight:700;color:var(--
 .cat h2 .tg{display:block;margin:2px 0 0;min-height:1.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cat h2 .tg0{min-height:1.4em}
 .cat .d{white-space:normal;min-height:3.2em}
 .cat.s0{border-top-color:#141B34;background:#F5F7FC}
-.cats2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0 0}.cats2+.cats{margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.cat.s1{border-top-color:#B08D3C}.cat.s1 .p{color:#8A6A22}
+.cats2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 0}.cats2+.cats{margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cat.s1{border-top-color:#B08D3C}.cat.s2{border-top-color:#ED7D31}.cat.s2 .p{color:#B5541A}.cat.s1 .p{color:#8A6A22}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 .pc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column}
 .pc .pm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}.pc .pm b{color:var(--blue)}
@@ -168,7 +168,7 @@ footer b{color:var(--sub);font-weight:600}
 <script src="assets/pdfjs/pdf.min.js?v=3"></script>
 <script>
 const D = window.NKCL_DATA;
-const SUM={id:"summary",category:"SUMMARY",studyNumber:"RK-NKTM",titleKR:"전임상 근거 요약서",titleEN:"Preclinical Evidence Summary",pdfKR:"pdf/summary/NKCL_RK-NKTM_Preclinical_Evidence_Summary_KR.pdf?v=10",pdfEN:"pdf/summary/NKCL_RK-NKTM_Preclinical_Evidence_Summary_EN.pdf?v=10"};
+const SUM={id:"summary",category:"SUMMARY",studyNumber:"RK-NKTM",titleKR:"전임상 자료 요약보고서",titleEN:"Preclinical Evidence Summary",pdfKR:"pdf/summary/NKCL_RK-NKTM_Preclinical_Evidence_Summary_KR.pdf?v=10",pdfEN:"pdf/summary/NKCL_RK-NKTM_Preclinical_Evidence_Summary_EN.pdf?v=10"};
 const PAT=[
 ["01","US","US 11,613,730 B2","2023.03.28","PAT_01_US_11613730","NK세포 배양 방법 및 배지첨가 키트","Method of culturing NK cells and kits containing medium additions",0,"Method of culturing NK cells and kits containing medium additions","cul"],
 ["02","CN","CN 108699523 B","2022.04.19","PAT_02_CN_108699523","NK세포 배양용 배지첨가키트 및 상기 키트를 이용한 NK세포 배양방법","Medium additive kit for NK cell culture and NK cell culture method using the kit",1,"NK细胞培养用培养基添加试剂盒及利用所述试剂盒的NK细胞培养方法","cul"],
@@ -181,11 +181,12 @@ const PAT=[
 ["09","KR","10-1209416","2012.11.30","PAT_09_KR_10-1209416","헤파린 결합 헤마글루틴(HBHA)을 아쥬반트로 이용한 수지상 세포 암 치료제","Dendritic cell cancer therapeutic using heparin-binding hemagglutinin (HBHA) as an adjuvant",2,"","can"],
 ["10","KR","10-1591927","2016.01.29","PAT_10_KR_10-1591927","고분자 나노입자 기반의 암 백신 조성물","Polymeric nanoparticle-based cancer vaccine composition",2,"","can"]
 ].map(a=>({id:"pat-"+a[0],pat:1,category:"PATENT",order:+a[0],cc:a[1],studyNumber:a[2],reg:a[3],pdfKR:"pdf/patent/"+a[4]+".pdf?v=1",titleKR:a[5],titleEN:a[6],tr:a[7],orig:a[8],fld:a[9]}));
-const FIND=id=>id==="summary"?SUM:(id.startsWith("pat-")?PAT.find(r=>r.id===id):D.find(r=>r.id===id));
+const ACS={id:"acs2",category:"PRODUCT",studyNumber:"RK-NKTM ACS-II",titleKR:"NK세포 자동배양 시스템",titleEN:"NK Cell Automated Culture System",pdfKR:"pdf/product/RK-NKTM_ACS-II_KR.pdf?v=1",pdfEN:"pdf/product/RK-NKTM_ACS-II_EN.pdf?v=1"};
+const FIND=id=>id==="summary"?SUM:id==="acs2"?ACS:(id.startsWith("pat-")?PAT.find(r=>r.id===id):D.find(r=>r.id===id));
 const T = {
  en:{lib:"Digital Research Library",eyebrow:"NKCL BIO GROUP · Digital Research Library",h1:"Scientific evidence. Research integrity.",
   lead:"Explore the scientific studies and supporting research documents behind NKCL's NK cell technologies.",
-  sumH:"Evidence Summary",sumT:"RK-NKTM preclinical",sumD:"4 tumor models · cisplatin comparison · GLP safety · regulatory pathway",sumN:"10-page summary · KR/EN",
+  sumH:"Preclinical Summary",acsT:"NK cell automated culture system",acsD:"4-patient closed-system automated culture · higher output per unit",acsN:"5-page product brief · KR/EN",sumT:"RK-NKTM preclinical",sumD:"4 tumor models · cisplatin comparison · GLP safety · regulatory pathway",sumN:"10-page summary · KR/EN",
   s1:"Research reports",s2:"Report documents (KR·EN)",s3:"Cosmetic ingredient safety studies",s4:"Academic posters",s5:"Registered patents",patH:"Registered Patents",patT:"US · China · Japan · Korea",patD:"NK cell culture · cosmetics · NK activity test · anticancer",patN:"10 patents · 4 countries",patV:"View patents →",patL:"Registered patents",patS:"10 patents · US · China · Japan · Korea",cert:"View certificate",regd:"Registered",tr0:"Original",tr1:"Unofficial translation",tr2:"Unofficial translation · original in Korean",US:"United States",CN:"China",JP:"Japan",KR:"Korea",cul:"Cell culture",cos:"Culture · cosmetics",tst:"NK activity test",can:"Anticancer",patNote:"Certificate images are copies of the originals issued by each patent office (personal information masked).",
   snote:"34 report documents = 17 research reports × Korean and English versions.",
   c1:"Cosmetic ingredient research",tg1:"NKCL NK cell conditioned media ingredient",tg2:"NKCL NK cell therapy",c1k:"NK Cell Conditioned Media · Cosmetic Ingredient Safety/Efficacy Reports",c2:"Preclinical research",c2k:"NK Cell Therapy · Preclinical Safety/Efficacy Study Reports",c3:"Academic presentations",c3k:"Conference Presentation Posters",
@@ -197,7 +198,7 @@ const T = {
   disc:"Safety study reports were conducted by an external testing facility (Biotoxtech) under the Good Laboratory Practice (GLP) regulations of the Ministry of Food and Drug Safety (MFDS). Preclinical data do not indicate clinical efficacy or regulatory approval."},
  ko:{lib:"디지털 연구자료실",eyebrow:"NKCL BIO GROUP · 디지털 연구자료실",h1:"과학적 근거, 연구의 신뢰",
   lead:"NKCL의 NK세포 기술을 뒷받침하는 과학적 연구 및 근거자료를 확인하세요.",
-  sumH:"근거 요약서",sumT:"RK-NKTM 전임상",sumD:"4개 암종 효능 · 시스플라틴 비교 · GLP 안전성 · 국내 제도",sumN:"10쪽 요약 · 국문/영문",
+  sumH:"전임상 자료 요약보고서",acsT:"NK세포 자동배양 시스템",acsD:"4인 동시 폐쇄형 자동배양 · 장비당 생산성 향상",acsN:"5쪽 제품 소개 · 국문/영문",sumT:"RK-NKTM 전임상",sumD:"4개 암종 효능 · 시스플라틴 비교 · GLP 안전성 · 국내 제도",sumN:"10쪽 요약 · 국문/영문",
   s1:"연구보고서 항목",s2:"연구보고 문서 (국문·영문)",s3:"화장품원료 안전성 시험",s4:"학술 발표 포스터",s5:"등록특허",patH:"등록특허",patT:"미국·중국·일본·한국",patD:"NK세포 배양 · 화장료 · NK활성도 검사 · 항암",patN:"10건 · 4개국",patV:"특허 보기 →",patL:"등록특허",patS:"10건 · 미국 · 중국 · 일본 · 한국",cert:"특허증 보기",regd:"등록일",tr0:"원문",tr1:"국문 번역",tr2:"",US:"미국",CN:"중국",JP:"일본",KR:"한국",cul:"세포 배양",cos:"배양 · 화장료",tst:"NK활성도 검사",can:"항암",patNote:"특허증 이미지는 각국 특허청 발급 원본의 사본입니다 (개인정보 가림 처리).",
   snote:"연구보고 문서 34개 = 연구보고서 17개 × 국문·영문",
   c1:"화장품 원료 연구",tg1:"NKCL의 NK세포배양액 원료명",tg2:"NKCL의 NK세포치료제명",c1k:"NK세포배양액 화장품원료 안전성/유효성 보고서",c2:"전임상 연구",c2k:"NK세포치료제 전임상시험 결과 안전성/유효성 보고서",c3:"학술 발표",c3k:"학술대회 발표 포스터",
@@ -246,6 +247,9 @@ function home(){
  <div class="cats2"><div class="cat s0"><div class="p">SUMMARY</div><h2>${t("sumH")}<span class="tg">(${t("sumT")})</span></h2>
   <div class="d">${t("sumD")}</div><div class="n">${t("sumN")}</div>
   <div class="sacts"><a class="btn" href="#/view/summary/kr">KR</a><a class="btn fill" href="#/view/summary/en">EN</a></div></div>
+  <div class="cat s0 s2"><div class="p">PRODUCT</div><h2>RK-NKTM ACS-II<span class="tg">(${t("acsT")})</span></h2>
+  <div class="d">${t("acsD")}</div><div class="n">${t("acsN")}</div>
+  <div class="sacts"><a class="btn" href="#/view/acs2/kr">KR</a><a class="btn fill" href="#/view/acs2/en">EN</a></div></div>
   <button class="cat s0 s1" onclick="go('#/patents')"><div class="p">PATENTS</div><h2>${t("patH")}<span class="tg">(${t("patT")})</span></h2>
   <div class="d">${t("patD")}</div><div class="n">${t("patN")}</div><div class="n" style="margin-top:4px">${t("patV")}</div></button></div>
  <div class="cats">${card("RKNK","")}${card("NKCCM","r")}${card("POSTER","p3")}</div></div>`;
@@ -308,7 +312,7 @@ let V={doc:null,page:1,scale:0,task:null};
 function viewer(r,lang){
  const code=lang==="kr"?"KR":"EN", url=r["pdf"+code];
  return `<div class="viewer" id="vw"><div class="vbar">
-  <button class="ib" onclick="go('${r.id==="summary"?"#/":(r.pat?"#/patents":"#/list/"+r.category)}')">${r.id==="summary"?t("bHome"):t("backList")}</button>
+  <button class="ib" onclick="go('${(r.id==="summary"||r.id==="acs2")?"#/":(r.pat?"#/patents":"#/list/"+r.category)}')">${(r.id==="summary"||r.id==="acs2")?t("bHome"):t("backList")}</button>
   <div class="vt">${r.studyNumber} · ${esc(ttl(r))}</div>
   <div class="grp"${r.pat?' style="display:none"':''}>${has(r,"KR")?`<a class="ib ${lang==="kr"?"on":""}" href="#/view/${r.id}/kr">KR</a>`:""}${has(r,"EN")?`<a class="ib ${lang==="en"?"on":""}" href="#/view/${r.id}/en">EN</a>`:""}</div>
   <div class="grp"><span class="pg"><input id="pgi" inputmode="numeric" value="1" aria-label="Page"> / <span id="pgn">–</span></span></div>
