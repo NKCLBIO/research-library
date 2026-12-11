@@ -410,7 +410,10 @@ window.NKCL_DATA = [
   "updatedAt": "2026-11",
   "pdfEN": "pdf/en/POSTER_01_RK-NKTM_Preclinical_Posters_EN.pdf",
   "pagesEN": 4,
-  "sizeEN": 4.7
+  "sizeEN": 4.7,
+  "pdfZH": "pdf/zh/POSTER_01_RK-NKTM_Preclinical_Posters_ZH.pdf?v=1",
+  "pagesZH": 4,
+  "sizeZH": 5.2
  },
  {
   "id": "poster-02",
@@ -460,6 +463,9 @@ window.NKCL_DATA = [
   "updatedAt": "2026-11",
   "pdfKR": "pdf/kr/POSTER_02_KSMCB_Anti-cancer_Effect_RK-NKTM_KIT_KR.pdf",
   "pagesKR": 1,
-  "sizeKR": 1.4
+  "sizeKR": 1.4,
+  "pdfZH": "pdf/zh/POSTER_02_KSMCB_Anti-cancer_Effect_RK-NKTM_KIT_ZH.pdf?v=1",
+  "pagesZH": 1,
+  "sizeZH": 1.9
  }
 ];

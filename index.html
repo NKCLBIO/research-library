@@ -164,7 +164,7 @@ footer b{color:var(--sub);font-weight:600}
 <main id="app"></main>
 <footer id="foot"><div class="wrap"><b>Confidential Research Documents · Authorized Access Only</b><br><span data-t="disc"></span><br>© NKCL BIO GROUP. All rights reserved.</div></footer>
 
-<script src="data.js?v=8"></script>
+<script src="data.js?v=9"></script>
 <script src="data_zh.js?v=1"></script>
 <script src="assets/pdfjs/pdf.min.js?v=3"></script>
 <script>
@@ -182,7 +182,7 @@ const PAT=[
 ["09","KR","10-1209416","2012.11.30","PAT_09_KR_10-1209416","헤파린 결합 헤마글루틴(HBHA)을 아쥬반트로 이용한 수지상 세포 암 치료제","Dendritic cell cancer therapeutic using heparin-binding hemagglutinin (HBHA) as an adjuvant",2,"","can"],
 ["10","KR","10-1591927","2016.01.29","PAT_10_KR_10-1591927","고분자 나노입자 기반의 암 백신 조성물","Polymeric nanoparticle-based cancer vaccine composition",2,"","can"]
 ].map(a=>({id:"pat-"+a[0],pat:1,category:"PATENT",order:+a[0],cc:a[1],studyNumber:a[2],reg:a[3],pdfKR:"pdf/patent/"+a[4]+".pdf?v=1",titleKR:a[5],titleEN:a[6],tr:a[7],orig:a[8],fld:a[9]}));
-const ACS={id:"acs2",category:"PRODUCT",studyNumber:"RK-NKTM ACS-II",titleKR:"NK세포 자동배양 시스템",titleEN:"NK Cell Automated Culture System",pdfKR:"pdf/product/RK-NKTM_ACS-II_KR.pdf?v=1",pdfEN:"pdf/product/RK-NKTM_ACS-II_EN.pdf?v=1"};
+const ACS={id:"acs2",category:"PRODUCT",studyNumber:"RK-NKTM ACS-II",titleKR:"NK세포 자동배양 시스템",titleEN:"NK Cell Automated Culture System",pdfKR:"pdf/product/RK-NKTM_ACS-II_KR.pdf?v=1",pdfEN:"pdf/product/RK-NKTM_ACS-II_EN.pdf?v=1",pdfZH:"pdf/zh/RK-NKTM_ACS-II_ZH.pdf?v=1"};
 const FIND=id=>id==="summary"?SUM:id==="acs2"?ACS:(id.startsWith("pat-")?PAT.find(r=>r.id===id):D.find(r=>r.id===id));
 const T = {
  en:{lib:"Digital Research Library",eyebrow:"NKCL BIO GROUP · Digital Research Library",h1:"Scientific evidence. Research integrity.",
@@ -211,10 +211,10 @@ const T = {
   disc:"본 안전성 시험 보고서는 식품의약품안전처(MFDS) 비임상시험관리기준(GLP)에 따라 외부 전문 시험기관(Biotoxtech)에 의뢰하여 수행된 결과 보고서입니다. 전임상 자료는 임상적 효능이나 규제기관의 승인을 의미하지 않습니다."},
  zh:{lib:"数字研究资料室",eyebrow:"NKCL BIO GROUP · 数字研究资料室",h1:"科学依据，研究可信",
   lead:"了解支撑NKCL NK细胞技术的科学研究及依据资料。",
-  sumH:"临床前证据摘要报告",acsT:"NK细胞自动培养系统",acsD:"4人同时封闭式自动培养 · 单台设备产能提升",acsN:"5页产品介绍 · 韩文/英文（中文版准备中）",sumT:"RK-NKTM临床前",sumD:"4种癌症药效 · 顺铂对比 · GLP安全性 · 韩国制度",sumN:"10页摘要 · 韩文/英文/中文",
+  sumH:"临床前证据摘要报告",acsT:"NK细胞自动培养系统",acsD:"4人同时封闭式自动培养 · 单台设备产能提升",acsN:"5页产品介绍 · 韩文/英文/中文",sumT:"RK-NKTM临床前",sumD:"4种癌症药效 · 顺铂对比 · GLP安全性 · 韩国制度",sumN:"10页摘要 · 韩文/英文/中文",
   s1:"研究报告项目",s2:"研究报告文件（韩文·英文）",s3:"化妆品原料安全性试验",s4:"学术发表海报",s5:"已注册专利",patH:"已注册专利",patT:"美国·中国·日本·韩国",patD:"NK细胞培养 · 化妆品 · NK活性检测 · 抗癌",patN:"10项 · 4个国家",patV:"查看专利 →",patL:"已注册专利",patS:"10项 · 美国 · 中国 · 日本 · 韩国",cert:"查看专利证书",regd:"注册日",tr0:"原文",tr1:"非官方译文",tr2:"",US:"美国",CN:"中国",JP:"日本",KR:"韩国",cul:"细胞培养",cos:"培养 · 化妆品",tst:"NK活性检测",can:"抗癌",patNote:"专利证书图像为各国专利局颁发原件的复印件（已对个人信息作遮挡处理）。",
   snote:"34份研究报告文件 = 17份研究报告 × 韩文·英文版本",
-  zhNote:"已提供中文版：“临床前证据摘要报告”及RK-NKTM药效/毒性试验报告5份（版面与韩文原版一致的译本）。其余资料以英文（或韩文）原版阅览。",
+  zhNote:"已提供中文版：“临床前证据摘要报告”、RK-NKTM ACS-II产品介绍、学术发表海报2份及RK-NKTM药效/毒性试验报告5份（版面与韩文原版一致的译本）。其余资料以英文（或韩文）原版阅览。",
   c1:"化妆品原料研究",tg1:"NKCL NK细胞培养液原料名",tg2:"NKCL NK细胞治疗药物名",c1k:"NK细胞培养液化妆品原料安全性/有效性报告",c2:"临床前研究",c2k:"NK细胞治疗药物临床前试验结果 安全性/有效性报告",c3:"学术发表",c3k:"学术会议发表海报",
   items:"项研究资料",rep:"份报告 · 韩文/英文",pst:"份海报",view:"查看研究资料 →",all:"全部",search:"搜索文件名称或编号",
   no:"No.",study:"文件编号",title:"文件名称",type:"试验及评价项目",pdf:"报告",det:"详情",back:"← 返回",backList:"← 列表",bHome:"← 首页",
@@ -266,7 +266,7 @@ function home(){
   <div class="sacts"><a class="btn" href="#/view/summary/kr">KR</a><a class="btn ${L==="zh"?"":"fill"}" href="#/view/summary/en">EN</a>${L==="zh"?`<a class="btn fill" href="#/view/summary/zh">中文</a>`:""}</div></div>
   <div class="cat s0 s2"><div class="p">PRODUCT</div><h2>RK-NKTM ACS-II<span class="tg">(${t("acsT")})</span></h2>
   <div class="d">${t("acsD")}</div><div class="n">${t("acsN")}</div>
-  <div class="sacts"><a class="btn" href="#/view/acs2/kr">KR</a><a class="btn fill" href="#/view/acs2/en">EN</a></div></div>
+  <div class="sacts"><a class="btn" href="#/view/acs2/kr">KR</a><a class="btn ${L==="zh"?"":"fill"}" href="#/view/acs2/en">EN</a>${L==="zh"?`<a class="btn fill" href="#/view/acs2/zh">中文</a>`:""}</div></div>
   <button class="cat s0 s1" onclick="go('#/patents')"><div class="p">PATENTS</div><h2>${t("patH")}<span class="tg">(${t("patT")})</span></h2>
   <div class="d">${t("patD")}</div><div class="n">${t("patN")}</div><div class="n" style="margin-top:4px">${t("patV")}</div></button></div>
  <div class="cats">${card("RKNK","")}${card("NKCCM","r")}${card("POSTER","p3")}</div></div>`;
