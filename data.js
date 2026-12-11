@@ -146,6 +146,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/NKCCM_01_INCI_Name_Assignment_EN.pdf",
   "pagesEN": 1,
   "sizeEN": 0.3,
+  "pdfZH": "pdf/zh/NKCCM_01_INCI_Name_Assignment_ZH.pdf?v=1",
+  "pagesZH": 1,
+  "sizeZH": 1.1,
   "updatedAt": "2026-11",
   "summary": [
    [
@@ -202,6 +205,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/NKCCM_02_B22122_Acute_Dermal_Toxicity_EN.pdf",
   "pagesEN": 18,
   "sizeEN": 0.3,
+  "pdfZH": "pdf/zh/NKCCM_02_B22122_Acute_Dermal_Toxicity_ZH.pdf?v=1",
+  "pagesZH": 16,
+  "sizeZH": 1.7,
   "updatedAt": "2026-11"
  },
  {
@@ -221,6 +227,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/NKCCM_03_B22123_13-Week_Repeated_Dermal_Toxicity_EN.pdf",
   "pagesEN": 23,
   "sizeEN": 0.1,
+  "pdfZH": "pdf/zh/NKCCM_03_B22123_13-Week_Repeated_Dermal_Toxicity_ZH.pdf?v=1",
+  "pagesZH": 23,
+  "sizeZH": 1.3,
   "updatedAt": "2026-11"
  },
  {
@@ -240,6 +249,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/NKCCM_04_B22124_Photosensitization_EN.pdf",
   "pagesEN": 21,
   "sizeEN": 0.1,
+  "pdfZH": "pdf/zh/NKCCM_04_B22124_Photosensitization_ZH.pdf?v=1",
+  "pagesZH": 21,
+  "sizeZH": 1.5,
   "updatedAt": "2026-11"
  },
  {
@@ -259,6 +271,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/NKCCM_05_B22125_Bacterial_Reverse_Mutation_EN.pdf",
   "pagesEN": 21,
   "sizeEN": 0.5,
+  "pdfZH": "pdf/zh/NKCCM_05_B22125_Bacterial_Reverse_Mutation_ZH.pdf?v=1",
+  "pagesZH": 21,
+  "sizeZH": 1.2,
   "updatedAt": "2026-11"
  },
  {
@@ -278,6 +293,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/NKCCM_06_B22126_Chromosomal_Aberration_EN.pdf",
   "pagesEN": 24,
   "sizeEN": 0.5,
+  "pdfZH": "pdf/zh/NKCCM_06_B22126_Chromosomal_Aberration_ZH.pdf?v=1",
+  "pagesZH": 19,
+  "sizeZH": 1.6,
   "updatedAt": "2026-11"
  },
  {
@@ -297,6 +315,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/NKCCM_07_B22127_Micronucleus_EN.pdf",
   "pagesEN": 19,
   "sizeEN": 0.1,
+  "pdfZH": "pdf/zh/NKCCM_07_B22127_Micronucleus_ZH.pdf?v=1",
+  "pagesZH": 19,
+  "sizeZH": 1.3,
   "updatedAt": "2026-11"
  },
  {
@@ -316,6 +337,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/NKCCM_08_B22128_Skin_Sensitization_EN.pdf",
   "pagesEN": 22,
   "sizeEN": 0.5,
+  "pdfZH": "pdf/zh/NKCCM_08_B22128_Skin_Sensitization_ZH.pdf?v=1",
+  "pagesZH": 21,
+  "sizeZH": 1.4,
   "updatedAt": "2026-11"
  },
  {
@@ -335,6 +359,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/NKCCM_09_B22129_3T3_NRU_Phototoxicity_EN.pdf",
   "pagesEN": 19,
   "sizeEN": 0.2,
+  "pdfZH": "pdf/zh/NKCCM_09_B22129_3T3_NRU_Phototoxicity_ZH.pdf?v=1",
+  "pagesZH": 17,
+  "sizeZH": 1.5,
   "updatedAt": "2026-11"
  },
  {
@@ -354,6 +381,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/NKCCM_10_B22130_Skin_Irritation_EN.pdf",
   "pagesEN": 16,
   "sizeEN": 0.2,
+  "pdfZH": "pdf/zh/NKCCM_10_B22130_Skin_Irritation_ZH.pdf?v=1",
+  "pagesZH": 15,
+  "sizeZH": 1.3,
   "updatedAt": "2026-11"
  },
  {
@@ -373,6 +403,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/NKCCM_11_B22131_Eye_Irritation_EN.pdf",
   "pagesEN": 16,
   "sizeEN": 0.2,
+  "pdfZH": "pdf/zh/NKCCM_11_B22131_Eye_Irritation_ZH.pdf?v=1",
+  "pagesZH": 15,
+  "sizeZH": 1.3,
   "updatedAt": "2026-11"
  },
  {
