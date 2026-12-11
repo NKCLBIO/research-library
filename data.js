@@ -17,6 +17,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/RKNK_01_B211302_6-Week_Repeated_IV_Toxicity_2-Week_Recovery_EN.pdf",
   "pagesEN": 27,
   "sizeEN": 0.4,
+  "pdfZH": "pdf/zh/RKNK_01_B211302_6-Week_Repeated_IV_Toxicity_2-Week_Recovery_ZH.pdf?v=1",
+  "pagesZH": 25,
+  "sizeZH": 3.0,
   "updatedAt": "2026-11"
  },
  {
@@ -36,6 +39,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/RKNK_02_K21087_Breast_Cancer_MDA-MB-468_EN.pdf",
   "pagesEN": 18,
   "sizeEN": 0.1,
+  "pdfZH": "pdf/zh/RKNK_02_K21087_Breast_Cancer_MDA-MB-468_ZH.pdf?v=1",
+  "pagesZH": 18,
+  "sizeZH": 1.6,
   "updatedAt": "2026-11"
  },
  {
@@ -55,6 +61,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/RKNK_03_K21088_Lung_Cancer_NCI-H460_EN.pdf",
   "pagesEN": 20,
   "sizeEN": 0.6,
+  "pdfZH": "pdf/zh/RKNK_03_K21088_Lung_Cancer_NCI-H460_ZH.pdf?v=1",
+  "pagesZH": 18,
+  "sizeZH": 1.5,
   "updatedAt": "2026-11"
  },
  {
@@ -74,6 +83,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/RKNK_04_K21089_Liver_Cancer_HepG2_EN.pdf",
   "pagesEN": 20,
   "sizeEN": 0.5,
+  "pdfZH": "pdf/zh/RKNK_04_K21089_Liver_Cancer_HepG2_ZH.pdf?v=1",
+  "pagesZH": 18,
+  "sizeZH": 1.6,
   "updatedAt": "2026-11"
  },
  {
@@ -93,6 +105,9 @@ window.NKCL_DATA = [
   "pdfEN": "pdf/en/RKNK_05_K21090_Renal_Cancer_ACHN_EN.pdf",
   "pagesEN": 20,
   "sizeEN": 0.5,
+  "pdfZH": "pdf/zh/RKNK_05_K21090_Renal_Cancer_ACHN_ZH.pdf?v=1",
+  "pagesZH": 18,
+  "sizeZH": 1.6,
   "updatedAt": "2026-11"
  },
  {
